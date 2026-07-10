@@ -35,13 +35,30 @@ export function Footer({ content: footer }: FooterProps) {
   return (
     <footer className="border-t border-border bg-surface py-14">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-20">
+          <div className="sm:col-span-2 lg:col-span-1">
             <p className="font-sans text-h4 text-foreground">{footer.brand}</p>
             <p className="mt-3 max-w-md text-body text-foreground-muted">
               {footer.tagline}
             </p>
           </div>
+          <nav aria-label="Footer">
+            <h2 className="font-sans text-h4 text-foreground">
+              {footer.navHeading}
+            </h2>
+            <ul className="mt-4 space-y-3">
+              {footer.links.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-small font-medium text-footer-link transition-colors hover:text-footer-link-hover"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <div>
             <h2 className="font-sans text-h4 text-foreground">
               {footer.contactHeading}

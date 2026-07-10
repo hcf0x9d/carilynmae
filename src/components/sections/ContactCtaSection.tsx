@@ -4,16 +4,24 @@ import type { ContactCtaContent } from "@/content/site";
 
 type ContactCtaSectionProps = {
   content: ContactCtaContent;
+  /** Tighter top spacing when following the About section. */
+  connected?: boolean;
 };
 
-export function ContactCtaSection({ content }: ContactCtaSectionProps) {
+export function ContactCtaSection({
+  content,
+  connected = false,
+}: ContactCtaSectionProps) {
   const { eyebrow, heading, description, button } = content;
 
   return (
     <section
-      id="contact"
       aria-labelledby="contact-heading"
-      className="bg-accent-teal-dark py-[var(--section-y)]"
+      className={
+        connected
+          ? "bg-accent-teal-dark pb-[var(--section-y)] pt-10 md:pt-12"
+          : "bg-accent-teal-dark py-[var(--section-y)]"
+      }
     >
       <Container>
         <div className="mx-auto max-w-2xl text-center">

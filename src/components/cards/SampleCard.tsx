@@ -10,11 +10,12 @@ type SampleCardProps = {
 export function SampleCard({ item, className }: SampleCardProps) {
   if (item.audioSrc) {
     return (
-      <AudioPlayer
-        title={item.title}
-        audioSrc={item.audioSrc}
-        className={className}
-      />
+      <article className={cn("flex flex-col gap-3", className)}>
+        {item.description ? (
+          <p className="text-small text-foreground-muted">{item.description}</p>
+        ) : null}
+        <AudioPlayer title={item.playerLabel} audioSrc={item.audioSrc} />
+      </article>
     );
   }
 
@@ -34,7 +35,7 @@ export function SampleCard({ item, className }: SampleCardProps) {
         </svg>
       </div>
       <div className="min-w-0 flex-1">
-        <p className="font-sans text-h4 text-foreground">{item.title}</p>
+        <p className="font-sans text-h4 text-foreground">{item.displayTitle}</p>
         {item.progressLabel ? (
           <p className="mt-0.5 text-small text-foreground-muted">
             {item.progressLabel}

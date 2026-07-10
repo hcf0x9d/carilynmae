@@ -3,6 +3,7 @@ import { cn } from "@/lib/cn";
 type SectionIntroProps = {
   eyebrow?: string;
   heading: string;
+  description?: string;
   id?: string;
   className?: string;
   align?: "left" | "center";
@@ -11,6 +12,7 @@ type SectionIntroProps = {
 export function SectionIntro({
   eyebrow,
   heading,
+  description,
   id,
   className,
   align = "left",
@@ -36,6 +38,9 @@ export function SectionIntro({
       >
         {heading}
       </h2>
+      {description ? (
+        <p className="mt-4 text-body text-foreground-muted">{description}</p>
+      ) : null}
     </div>
   );
 }
