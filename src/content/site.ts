@@ -36,15 +36,10 @@ export type SiteMeta = {
  */
 
 /** Real site destinations. App Router remains the source of truth for routes. */
-export type SiteRoute =
-  | "/"
-  | "/audiobooks"
-  | "/demos"
-  | "/about"
-  | "/contact";
+export type SiteRoute = "/" | "/voice-work" | "/about" | "/contact";
 
 export type PageDefinition = {
-  id: "home" | "audiobooks" | "demos" | "about" | "contact";
+  id: "home" | "voice-work" | "about" | "contact";
   path: SiteRoute;
   navLabel: string;
   title: string;
@@ -63,21 +58,12 @@ export const pages: PageDefinition[] = [
     showInNavigation: true,
   },
   {
-    id: "audiobooks",
-    path: "/audiobooks",
-    navLabel: "Audiobooks",
-    title: "Audiobooks Narrated by Cari Fukura",
+    id: "voice-work",
+    path: "/voice-work",
+    navLabel: "Voice work",
+    title: "Voice Work | Cari Fukura",
     description:
-      "Published audiobook narration by Cari Fukura in Christian fiction and inspirational storytelling.",
-    showInNavigation: true,
-  },
-  {
-    id: "demos",
-    path: "/demos",
-    navLabel: "Demos",
-    title: "Narration Demos | Cari Fukura",
-    description:
-      "Listen to audiobook narration demos featuring Christian inspirational, fiction dialogue, historical fiction, and nonfiction work by Cari Fukura.",
+      "Published audiobook narration and curated demos by Cari Fukura — Christian fiction, inspirational memoir, and faith-centered storytelling.",
     showInNavigation: true,
   },
   {
@@ -99,7 +85,6 @@ export const pages: PageDefinition[] = [
     showInNavigation: true,
   },
 ];
-
 export function getPageDefinition(id: PageDefinition["id"]): PageDefinition {
   const page = pages.find((item) => item.id === id);
   if (!page) {
@@ -155,16 +140,15 @@ export const homepageSections: HomepageSectionsContent = {
     description: "Published narration in Christian and inspirational fiction.",
     cta: {
       label: "View all audiobooks",
-      href: "/audiobooks",
+      href: "/voice-work",
     },
   },
   demos: {
-    heading: "Featured Narration Demo",
-    description:
-      "A sample of warm, reflective narration for faith-centered and inspirational material.",
+    heading: "Recent samples",
+    description: undefined,
     cta: {
       label: "Listen to all demos",
-      href: "/demos",
+      href: "/voice-work",
     },
   },
   about: {
@@ -172,12 +156,11 @@ export const homepageSections: HomepageSectionsContent = {
     description:
       "An audiobook narrator with formal training and a deep love for Christian fiction and inspirational storytelling.",
     cta: {
-      label: "Read more about Cari",
-      href: "/about",
+      label: "Get in touch",
+      href: "/contact",
     },
   },
 };
-
 /* ------------------------------------------------------------------ */
 /* Content models                                                      */
 /* ------------------------------------------------------------------ */
@@ -210,6 +193,8 @@ export type AudiobookItem = {
   publisher?: string;
   genre?: string;
   description: string;
+  /** Shorter blurb for homepage / list cards when `description` is the full synopsis. */
+  summary?: string;
   coverImage: {
     src: string;
     alt: string;
@@ -241,9 +226,6 @@ export type DemoCategory =
   | "christian-inspirational"
   | "nonfiction";
 
-/** Capability groups for the /demos portfolio page (non-featured samples). */
-export type DemoPortfolioGroupId = "fiction-dialogue" | "nonfiction";
-
 export type SampleItem = {
   id: string;
   /** Card heading — the narration style or performance being demonstrated. */
@@ -259,14 +241,62 @@ export type SampleItem = {
   demoCategory: DemoCategory;
   /** Featured demos appear in the homepage overview. */
   featured?: boolean;
-  /** Optional eyebrow override for the portfolio featured sample. */
+  /** Compact-card category eyebrow (falls back to demoCategoryLabels). */
   portfolioEyebrow?: string;
+  /** Optional 64px-style thumbnail for compact demo cards. */
+  thumbnail?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
   /** Optional static duration before metadata loads. */
   durationLabel?: string;
   /** What the sample demonstrates — limit to three. */
   highlights?: string[];
   /** Project types where this narration style fits well. */
   bestFor?: string[];
+};
+
+/** Default compact-card eyebrows by demo category. */
+export const demoCategoryLabels: Record<DemoCategory, string> = {
+  "christian-inspirational": "Reflective Memoir",
+  "fiction-dialogue": "Fiction Dialogue",
+  "historical-fiction": "Historical Fiction",
+  nonfiction: "Nonfiction",
+};
+
+export type VoiceWorkHeroContent = {
+  eyebrow: string;
+  /** Plain heading text before the accent span. */
+  heading: string;
+  /** Accented closing phrase (e.g. "thoughtful voice."). */
+  headingAccent: string;
+  description: string;
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+};
+
+export type BehindTheMicStat = {
+  value: string;
+  label: string;
+};
+
+export type BehindTheMicContent = {
+  eyebrow: string;
+  quote: string;
+  description: string;
+  stats: BehindTheMicStat[];
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 };
 
 export type TestimonialItem = {
@@ -351,6 +381,20 @@ export type ContactCtaContent = {
   button: Cta;
 };
 
+export type VoiceWorkPageContent = {
+  hero: VoiceWorkHeroContent;
+  publishedWork: {
+    eyebrow: string;
+    heading: string;
+  };
+  demos: {
+    heading: string;
+    description: string;
+  };
+  behindTheMic: BehindTheMicContent;
+  cta: ContactCtaContent;
+};
+
 export type ServiceIconId = "book" | "camera" | "mic";
 
 export type ServiceItem = {
@@ -429,8 +473,8 @@ export const siteMeta: SiteMeta = {
 export const hero: HeroContent = {
   heading: "Audiobook Narrator for Christian Fiction & Inspirational Stories",
   subheading:
-    "Warm, thoughtful narration for stories of faith, hope, and emotional depth — bringing characters and meaningful moments to life for listeners.",
-  primaryCta: { label: "Listen to demos", href: "#samples" },
+    "Warm, thoughtful narration for stories of faith, hope, and emotional depth—bringing characters and meaningful moments to life for listeners.",
+  primaryCta: { label: "Listen to samples", href: "#samples" },
   secondaryCta: { label: "Get in touch", href: "/contact" },
 
   image: {
@@ -445,24 +489,40 @@ export const audiobooks: AudiobookItem[] = [
   {
     id: "what-the-heart-carries",
     title: "What the Heart Carries",
-    author: "TODO",
+    author: "Susan Appel",
     status: "published",
+    publisher: "Hearthstone Audio",
     genre: "Christian Fiction / Inspirational Fiction",
-    description:
+    summary:
       "A published narration in Christian and inspirational fiction — recorded with warmth, emotional honesty, and respect for the story’s quiet, faith-centered heart.",
+    description:
+      "One secret. Two lives forever changed.\n\nStephanie grew up cherished yet haunted by questions no one would answer. Carmine’s life, in contrast, was marked by tumult, loss, and an unrelenting search for belonging. They lived as strangers, unaware of each other’s existence—until fate, and a single phone call, brought the truth crashing in. Their discovery binds them in an instant—and alters everything. What the Heart Carries traces their breathtaking discovery and the devastating tragedy that followed.",
     coverImage: {
       src: "/images/audiobooks/what-the-heart-carries.webp",
       alt: "Cover art for What the Heart Carries audiobook",
-      width: 800,
-      height: 1200,
+      width: 880,
+      height: 1360,
     },
+    publishedDate: "Autumn 2026",
+    runtime: "9h 15m",
     listenLabel: "Listen to a sample",
     // audioSampleSrc: TODO — add path when sample is ready
-    // links: TODO — add Audible URL when available, e.g. { label: "Available on Audible", href: "..." }
-    links: [],
+    links: [
+      {
+        label: "Listen on Audible",
+        href: "https://www.audible.com/pd/B0H7SW2DFN/?source_code=AUDFPWS0223189MWU-BK-ACX0-519123&ref=acx_bty_BK_ACX0_519123_pd_us",
+      },
+    ],
     featured: true,
   },
 ];
+
+const demoThumb = {
+  src: "/images/demos/demo-thumb.webp",
+  alt: "Open book with a sprig of lavender",
+  width: 256,
+  height: 256,
+};
 
 export const demoSamples: SampleItem[] = [
   {
@@ -474,7 +534,8 @@ export const demoSamples: SampleItem[] = [
       "Warm, reflective narration with gentle pacing — drawn from memoir material with an intimate, grounded tone.",
     demoCategory: "christian-inspirational",
     featured: true,
-    portfolioEyebrow: "Specialty",
+    portfolioEyebrow: "Reflective Memoir",
+    thumbnail: demoThumb,
     highlights: ["Reflective delivery", "Gentle pacing", "Intimate tone"],
     bestFor: [
       "Devotionals",
@@ -491,6 +552,7 @@ export const demoSamples: SampleItem[] = [
       "A conversational exchange between two characters with distinct voices and emotionally grounded interaction.",
     demoCategory: "fiction-dialogue",
     featured: true,
+    thumbnail: demoThumb,
     highlights: [
       "Character differentiation",
       "Natural pacing",
@@ -510,6 +572,7 @@ export const demoSamples: SampleItem[] = [
     description:
       "Character dialogue with a gentle Midwestern influence, shaped for a historical setting.",
     demoCategory: "historical-fiction",
+    thumbnail: demoThumb,
     highlights: [
       "Period-appropriate tone",
       "Distinct character voices",
@@ -529,6 +592,7 @@ export const demoSamples: SampleItem[] = [
     description:
       "Clear, approachable narration with conversational pacing and steady information delivery.",
     demoCategory: "nonfiction",
+    thumbnail: demoThumb,
     highlights: [
       "Clear information delivery",
       "Conversational pacing",
@@ -542,14 +606,6 @@ export const demoSamples: SampleItem[] = [
   },
 ];
 
-export const demoPortfolioGroups: {
-  id: DemoPortfolioGroupId;
-  heading: string;
-}[] = [
-  { id: "fiction-dialogue", heading: "Fiction & Dialogue" },
-  { id: "nonfiction", heading: "Nonfiction" },
-];
-
 /** Empty until real testimonials are ready — sections stay hidden. */
 export const testimonials: TestimonialItem[] = [];
 
@@ -558,11 +614,56 @@ export const testimonialsContent: TestimonialsContent = {
   description: "Kind words from authors, publishers, and collaborators.",
 };
 
-export const audiobooksPage: PageIntroContent = {
-  eyebrow: "Audiobooks",
-  heading: "Published Work",
-  description:
-    "Every finished audiobook is a shared effort — author, publisher, narrator, and listener. These are the published titles I’ve had the privilege to help bring to life, beginning with stories in Christian and inspirational fiction.",
+export const voiceWorkPage: VoiceWorkPageContent = {
+  hero: {
+    eyebrow: "Audiobook Narration Portfolio",
+    heading: "Giving sacred words a",
+    headingAccent: "thoughtful voice.",
+    description:
+      "I specialize in Christian fiction, inspirational memoir, and faith-centered storytelling. Recordings are completed from my professional, purpose-built home studio, delivering acoustic warmth and emotional honesty that honors the heart of your message.",
+    image: {
+      src: "/images/voice-work/hero-desk.webp",
+      alt: "Headphones resting on a stack of books beside a plant on a sunlit desk",
+      width: 3600,
+      height: 1499,
+    },
+  },
+  publishedWork: {
+    eyebrow: "Published Work",
+    heading: "Featured Audiobook Release",
+  },
+  demos: {
+    heading: "Curated Narration Demos",
+    description:
+      "Professionally produced samples spanning reflective inspirational narration, character dialogue, and clear nonfiction delivery.",
+  },
+  behindTheMic: {
+    eyebrow: "Behind the Mic",
+    quote:
+      "Every finished audiobook is a sacred trust between author and listener.",
+    description:
+      "With formal vocal training and a deep love for bringing written words to life, I view narration as a dedicated service to the text — focusing on character truth, steady natural pacing, and the quiet spaces of your story.",
+    stats: [
+      { value: "100%", label: "Punch & Roll Broadcast Quality" },
+      {
+        value: "Studio",
+        label: "Acoustically treated, ultra-low noise floor",
+      },
+    ],
+    image: {
+      src: "/images/voice-work/behind-the-mic.webp",
+      alt: "Cari Fukura portrait with soft natural light outdoors",
+      width: 1000,
+      height: 800,
+    },
+  },
+  cta: {
+    eyebrow: "Contact",
+    heading: "Have a story that needs a voice?",
+    description:
+      "Whether you’re preparing a first audiobook or expanding an existing list, I welcome conversations with authors and publishers about upcoming narration projects.",
+    button: { label: "Get in touch", href: "/contact" },
+  },
 };
 
 export const audiobooksPortfolioGrowth: AudiobookPortfolioGrowthContent = {
@@ -571,29 +672,12 @@ export const audiobooksPortfolioGrowth: AudiobookPortfolioGrowthContent = {
     "More narration projects are in development. As new titles reach listeners, they’ll join this page — each one representing a collaboration built on warmth, clarity, and care for the author’s voice.",
 };
 
-export const workTogetherAudiobooksCta: AuditionCtaContent = {
-  heading: "Have a story that needs a voice?",
-  description:
-    "Whether you’re preparing a first audiobook or expanding an existing list, I welcome conversations with authors and publishers about upcoming narration projects.",
-  button: { label: "Get in touch", href: "/contact" },
-};
-
-export const demosPage: PageIntroContent = {
-  eyebrow: "Listen",
-  heading: "Narration Portfolio",
-  description:
-    "Professionally produced samples spanning reflective inspirational narration, character dialogue, and clear nonfiction delivery.",
-  supportingNote:
-    "Looking for something specific? I’m happy to provide a short custom audition for the right project.",
-};
-
 export const customAuditionCta: AuditionCtaContent = {
   heading: "Need something specific?",
   description:
     "If you’re evaluating Cari for a project and would like to hear a particular tone, character style, or passage, she’s happy to provide a short custom audition.",
   button: { label: "Request a custom audition", href: "/contact" },
 };
-
 export const about: AboutContent = {
   eyebrow: "About",
   heading: "An audiobook narrator with a passion for storytelling",
@@ -709,21 +793,19 @@ export const contactCta: ContactCtaContent = {
 };
 
 /**
- * Broader voice-over services. Not currently surfaced on the homepage
- * (audiobook-first positioning); kept for a potential services page.
+ * Broader voice-over services — surfaced on the homepage under Voice work.
  */
 export const services: ServicesContent = {
   eyebrow: "Voice work",
-  heading:
-    "Voice over services for audiobooks, training, and custom storytelling projects",
+  heading: "Voice over services tailored to your project",
   items: [
     {
       id: "audiobook",
       title: "Audiobook Narration",
       description:
-        "Fiction and non-fiction audiobook narration with warmth, clarity, and emotional depth that brings stories to life.",
+        "Fiction and non-fiction narration with emotional depth and authenticity. Bringing characters and stories to life for listeners.",
       icon: "book",
-      href: "/audiobook-narration",
+      href: "/voice-work",
       slug: "audiobook-narration",
       seoTitle: "Audiobook Narrator",
       seoDescription:
@@ -731,11 +813,11 @@ export const services: ServicesContent = {
     },
     {
       id: "elearning",
-      title: "Training & Education",
+      title: "E-Learning & Training Content",
       description:
-        "Clear, engaging voice over for corporate training, online courses, and educational content that keeps learners focused.",
+        "Clear, engaging narration for corporate training, online courses, and educational materials that keeps learners focused.",
       icon: "camera",
-      href: "/e-learning",
+      href: "/contact",
       slug: "e-learning",
       seoTitle: "E-Learning and Training Voice Over",
       seoDescription:
@@ -745,9 +827,9 @@ export const services: ServicesContent = {
       id: "custom",
       title: "Custom Voice Projects",
       description:
-        "Voice over for commercials, promotional content, podcast narration, and character-driven creative projects.",
+        "Commercials, promotional content, podcast narration, and character voices—versatile work for diverse creative needs.",
       icon: "mic",
-      href: "/custom-projects",
+      href: "/contact",
       slug: "custom-projects",
       seoTitle: "Custom Voice Over Projects",
       seoDescription:
@@ -820,29 +902,20 @@ export function getFeaturedSamples(): SampleItem[] {
   return demoSamples.filter((sample) => sample.featured);
 }
 
-export function getPortfolioFeaturedSample(): SampleItem {
-  const sample = demoSamples.find(
-    (item) => item.demoCategory === "christian-inspirational",
-  );
-  if (!sample) {
-    throw new Error("Portfolio featured sample not found");
-  }
-  return sample;
+/** All demos with playable audio for the Voice work compact grid. */
+export function getVoiceWorkDemos(): SampleItem[] {
+  return demoSamples.filter((sample) => Boolean(sample.audioSrc));
 }
 
-export function getSamplesByPortfolioGroup(
-  groupId: DemoPortfolioGroupId,
-): SampleItem[] {
-  return demoSamples.filter((sample) => {
-    if (sample.demoCategory === "christian-inspirational") return false;
-    if (groupId === "fiction-dialogue") {
-      return (
-        sample.demoCategory === "fiction-dialogue" ||
-        sample.demoCategory === "historical-fiction"
-      );
-    }
-    return sample.demoCategory === "nonfiction";
-  });
+export function getDemoEyebrow(sample: SampleItem): string {
+  return sample.portfolioEyebrow ?? demoCategoryLabels[sample.demoCategory];
+}
+
+/** First external link on an audiobook (e.g. Audible), if any. */
+export function getAudiobookExternalHref(
+  item: AudiobookItem,
+): string | undefined {
+  return item.links.find((link) => isExternalLink(link.href))?.href;
 }
 
 export function isExternalLink(href: string): boolean {

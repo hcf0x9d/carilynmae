@@ -14,7 +14,7 @@ export function ServicesSection({ content }: ServicesSectionProps) {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-background-elevated py-[var(--section-y)]"
+      className="py-[var(--section-y)]"
     >
       <Container>
         <SectionIntro
@@ -22,8 +22,9 @@ export function ServicesSection({ content }: ServicesSectionProps) {
           heading={heading}
           id="services-heading"
           align="center"
+          eyebrowTone="accent"
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {items.map((item) => (
             <ServiceCard key={item.id} item={item} />
           ))}

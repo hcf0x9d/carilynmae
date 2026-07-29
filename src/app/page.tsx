@@ -2,26 +2,23 @@ import { PageShell } from "@/components/layout/PageShell";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import { FeaturedAudiobooksSection } from "@/components/sections/FeaturedAudiobooksSection";
-import { FeaturedDemoTeaser } from "@/components/sections/FeaturedDemoTeaser";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { SamplesSection } from "@/components/sections/SamplesSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
 import {
   about,
   contactCta,
   footer,
   getFeaturedAudiobooks,
-  getHomepageFeaturedDemo,
+  getFeaturedSamples,
   hero,
   homepageSections,
   navigation,
+  services,
   siteMeta,
-  testimonials,
-  testimonialsContent,
 } from "@/content/site";
 
 export default function HomePage() {
-  const featuredDemo = getHomepageFeaturedDemo();
-
   return (
     <PageShell
       brandName={siteMeta.name}
@@ -29,21 +26,17 @@ export default function HomePage() {
       footer={footer}
     >
       <HeroSection content={hero} />
+      <ServicesSection content={services} />
       <FeaturedAudiobooksSection
         heading={homepageSections.featuredAudiobooks.heading}
         description={homepageSections.featuredAudiobooks.description}
         items={getFeaturedAudiobooks()}
-        cta={homepageSections.featuredAudiobooks.cta}
       />
-      {featuredDemo ? (
-        <FeaturedDemoTeaser
-          id="samples"
-          heading={homepageSections.demos.heading}
-          description={homepageSections.demos.description}
-          sample={featuredDemo}
-          cta={homepageSections.demos.cta}
-        />
-      ) : null}
+      <SamplesSection
+        id="samples"
+        heading={homepageSections.demos.heading}
+        items={getFeaturedSamples()}
+      />
       <AboutSection
         content={{
           ...about,
@@ -54,8 +47,7 @@ export default function HomePage() {
         }}
         cta={homepageSections.about.cta}
       />
-      <TestimonialsSection content={testimonialsContent} items={testimonials} />
-      <ContactCtaSection content={contactCta} connected />
+      <ContactCtaSection content={contactCta} />
     </PageShell>
   );
 }

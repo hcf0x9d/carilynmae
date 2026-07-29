@@ -7,6 +7,8 @@ type SectionIntroProps = {
   id?: string;
   className?: string;
   align?: "left" | "center";
+  /** Accent uses coral (e.g. Voice work); muted is default secondary text. */
+  eyebrowTone?: "muted" | "accent";
 };
 
 export function SectionIntro({
@@ -16,6 +18,7 @@ export function SectionIntro({
   id,
   className,
   align = "left",
+  eyebrowTone = "muted",
 }: SectionIntroProps) {
   return (
     <div
@@ -25,7 +28,12 @@ export function SectionIntro({
       )}
     >
       {eyebrow ? (
-        <p className="text-small font-medium uppercase tracking-[0.16em] text-foreground-muted">
+        <p
+          className={cn(
+            "text-small font-bold uppercase tracking-[0.02em]",
+            eyebrowTone === "accent" ? "text-accent" : "text-foreground-muted",
+          )}
+        >
           {eyebrow}
         </p>
       ) : null}
@@ -33,13 +41,13 @@ export function SectionIntro({
         id={id}
         className={cn(
           "font-display text-h2 text-foreground",
-          eyebrow && "mt-3",
+          eyebrow && "mt-2",
         )}
       >
         {heading}
       </h2>
       {description ? (
-        <p className="mt-4 text-body text-foreground-muted">{description}</p>
+        <p className="mt-3 text-body text-foreground-muted">{description}</p>
       ) : null}
     </div>
   );

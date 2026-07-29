@@ -1,8 +1,8 @@
 import { Container } from "@/components/layout/Container";
 import { AudiobookCard } from "@/components/cards/AudiobookCard";
 import { SectionIntro } from "@/components/ui/SectionIntro";
-import { Button } from "@/components/ui/Button";
 import type { AudiobookItem, Cta } from "@/content/site";
+import { Button } from "@/components/ui/Button";
 
 type FeaturedAudiobooksSectionProps = {
   heading: string;
@@ -23,7 +23,7 @@ export function FeaturedAudiobooksSection({
     <section
       id="featured-audiobooks"
       aria-labelledby="featured-audiobooks-heading"
-      className="bg-background-elevated py-10 md:py-12"
+      className="pb-8 pt-[var(--section-y)] md:pb-10"
     >
       <Container>
         <SectionIntro

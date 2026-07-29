@@ -10,10 +10,7 @@ type SampleCardProps = {
 export function SampleCard({ item, className }: SampleCardProps) {
   if (item.audioSrc) {
     return (
-      <article className={cn("flex flex-col gap-3", className)}>
-        {item.description ? (
-          <p className="text-small text-foreground-muted">{item.description}</p>
-        ) : null}
+      <article className={cn("min-w-0", className)}>
         <AudioPlayer title={item.playerLabel} audioSrc={item.audioSrc} />
       </article>
     );

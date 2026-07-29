@@ -244,7 +244,7 @@ function AudioPlayerInner({ title, audioSrc, className }: AudioPlayerProps) {
         aria-hidden
       />
 
-      <div className="relative z-10 flex min-w-0 min-h-0 w-full flex-1 items-stretch">
+      <div className="relative z-10 flex min-h-0 min-w-0 w-full flex-1 items-stretch">
         <button
           type="button"
           onClick={(e) => {

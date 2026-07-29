@@ -3,6 +3,7 @@ import { SampleCard } from "@/components/cards/SampleCard";
 import { SectionIntro } from "@/components/ui/SectionIntro";
 import { Button } from "@/components/ui/Button";
 import type { Cta, SampleItem } from "@/content/site";
+import { cn } from "@/lib/cn";
 
 type SamplesSectionProps = {
   id?: string;
@@ -25,11 +26,13 @@ export function SamplesSection({
   headingId = "samples-heading",
   className,
 }: SamplesSectionProps) {
+  if (items.length === 0) return null;
+
   return (
     <section
       id={id}
       aria-labelledby={headingId}
-      className={className ?? "py-[var(--section-y)]"}
+      className={cn("pb-[var(--section-y)] pt-8 md:pt-10", className)}
     >
       <Container>
         <SectionIntro
@@ -39,7 +42,7 @@ export function SamplesSection({
           id={headingId}
           align="center"
         />
-        <div className="mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-2 md:gap-6">
+        <div className="mx-auto mt-8 grid max-w-[56.25rem] gap-5 md:grid-cols-2">
           {items.map((item) => (
             <SampleCard key={item.id} item={item} />
           ))}
