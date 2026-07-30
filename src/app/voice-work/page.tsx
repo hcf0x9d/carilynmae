@@ -51,7 +51,7 @@ export default function VoiceWorkPage() {
 
       <section
         aria-label="Featured published audiobook"
-        className="py-[var(--section-y)]"
+        className="pt-[var(--section-y)] pb-8"
       >
         <Container>
           {featuredBook ? (
@@ -84,7 +84,7 @@ export default function VoiceWorkPage() {
       <section
         id="demos"
         aria-labelledby="voice-work-demos-heading"
-        className="py-[var(--section-y)]"
+        className="py-8"
       >
         <Container className="flex flex-col items-center gap-12">
           <SectionIntro

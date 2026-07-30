@@ -1,26 +1,20 @@
 import type { Metadata } from "next";
-import { Inter, Meow_Script, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { siteMeta } from "@/content/site";
 import "./globals.css";
 
-const inter = Inter({
+const inter = localFont({
+  src: "../fonts/InterVariable.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
   display: "swap",
+  weight: "100 900",
 });
 
-const playfair = Playfair_Display({
+const playfair = localFont({
+  src: "../fonts/PlayfairRomanVF.woff2",
   variable: "--font-playfair",
-  subsets: ["latin"],
   display: "swap",
-  weight: "500",
-});
-
-const meowScript = Meow_Script({
-  weight: "400",
-  variable: "--font-logo-script",
-  subsets: ["latin"],
-  display: "swap",
+  weight: "360 900",
 });
 
 export const metadata: Metadata = {
@@ -56,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} ${meowScript.variable} h-full`}
+      className={`${inter.variable} ${playfair.variable} h-full`}
     >
       <body className="min-h-full flex flex-col antialiased">{children}</body>
     </html>

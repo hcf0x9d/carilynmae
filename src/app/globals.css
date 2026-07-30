@@ -131,6 +131,8 @@ body {
 @utility font-display {
   font-family: var(--font-playfair), ui-serif, Georgia, serif;
   font-weight: 500;
+  font-optical-sizing: auto;
+  font-feature-settings: "liga" 1, "dlig" 1, "kern" 1;
 }
 
 @utility text-h1 {
@@ -163,11 +165,6 @@ body {
 @utility text-small {
   font-size: var(--type-small-size);
   line-height: var(--type-small-leading);
-  font-weight: 400;
-}
-
-@utility font-logo {
-  font-family: var(--font-logo-script), cursive;
   font-weight: 400;
 }
 

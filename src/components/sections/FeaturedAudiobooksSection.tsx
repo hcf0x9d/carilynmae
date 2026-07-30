@@ -23,7 +23,7 @@ export function FeaturedAudiobooksSection({
     <section
       id="featured-audiobooks"
       aria-labelledby="featured-audiobooks-heading"
-      className="pb-8 pt-[var(--section-y)] md:pb-10"
+      className="pb-8 pt-8 md:pb-10"
     >
       <Container>
         <SectionIntro

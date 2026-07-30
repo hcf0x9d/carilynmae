@@ -27,12 +27,8 @@ export function BehindTheMicSection({ content }: BehindTheMicSectionProps) {
             />
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col gap-8">
+          <div className="flex min-w-0 flex-1 flex-col">
             <div className="flex items-center gap-2">
-              <span
-                className="h-px w-6 shrink-0 bg-accent-coral-dark"
-                aria-hidden
-              />
               <p className="text-small font-bold uppercase tracking-wide text-accent-coral-dark">
                 {eyebrow}
               </p>
@@ -41,13 +37,13 @@ export function BehindTheMicSection({ content }: BehindTheMicSectionProps) {
             <blockquote>
               <p
                 id="behind-the-mic-heading"
-                className="font-display text-h2 leading-[1.2] text-foreground"
+                className="font-display text-h2 leading-[1.2] text-foreground mb-8"
               >
                 “{quote.replace(/^["“]|["”]$/g, "")}”
               </p>
             </blockquote>
 
-            <p className="text-body leading-[1.6] text-foreground-muted">
+            <p className="text-body leading-[1.6] text-foreground-muted mb-8">
               {description}
             </p>
 

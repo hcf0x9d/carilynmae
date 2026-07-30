@@ -14,7 +14,7 @@ export function ServicesSection({ content }: ServicesSectionProps) {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="py-[var(--section-y)]"
+      className="pt-[var(--section-y)] pb-8"
     >
       <Container>
         <SectionIntro

@@ -18,7 +18,7 @@ export function SectionIntro({
   id,
   className,
   align = "left",
-  eyebrowTone = "muted",
+  eyebrowTone = "accent",
 }: SectionIntroProps) {
   return (
     <div
