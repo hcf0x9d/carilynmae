@@ -126,6 +126,7 @@ body {
   font-size: var(--type-body-size);
   line-height: var(--type-body-leading);
   font-weight: 400;
+  font-feature-settings: "ss01" 1, "cv05" 1;
 }
 
 @utility font-display {
