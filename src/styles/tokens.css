@@ -97,6 +97,7 @@
   --hero-scrim: linear-gradient(270deg, rgb(41 42 46 / .4) 33%, transparent 68%);
   --hero-scrim-mobile: linear-gradient(0deg, rgb(41 42 46 / .85), rgb(41 42 46 / .2));
   --contact-copy-max: 40rem;
+  --testimonial-copy-max: 46rem;
   --content-max: 77rem;
   --page-gutter: clamp(1.25rem, 4vw, 3rem);
   --section-y: clamp(2.5rem, 5vw, 4rem);

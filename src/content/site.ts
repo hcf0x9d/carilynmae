@@ -186,6 +186,7 @@ export type HeroContent = {
 export type AudiobookStatus = "published" | "in-production" | "coming-soon";
 
 export type AudiobookItem = {
+  listenerReview?: { quote: string; attribution: string; rating: number };
   tagline?: string;
   subtitle?: string;
   narrators?: string;
@@ -515,6 +516,11 @@ export const audiobooks: AudiobookItem[] = [
   },
   {
     "id": "heir-apparently",
+    "listenerReview": {
+      "quote": "“The performance is enthralling… The narrator does a great job with voice variations, especially during conversations.”",
+      "attribution": "5-star listener review",
+      "rating": 5
+    },
     "tagline": "Distinctive characters, playful wit, and expressive ensemble narration.",
     "title": "Heir, Apparently",
     "subtitle": "The Crimson Code, Book 1",
@@ -523,7 +529,7 @@ export const audiobooks: AudiobookItem[] = [
     "publisher": "Sugar Skull Books LLC",
     "publishedDate": "November 30, 2026",
     "runtime": "7h 50m",
-    "description": "A lively ensemble cast, sharp humor, and a heroine with plenty of personality make this a wonderful showcase for character-driven narration. I bring MJ Fontenot and the colorful inhabitants of her supernatural New Orleans world to life with distinct voices, expressive dialogue, and a balance of comedic timing and emotional warmth.",
+    "description": "A lively ensemble cast, sharp humor, and a heroine with plenty of personality make this a wonderful showcase for character-driven narration.",
     "status": "published",
     "featured": true,
     "coverImage": {
@@ -1081,6 +1087,13 @@ export const interfaceCopy = {
 };
 export const designAssets = { ctaBackground: "/images/design/cta-background.webp" };
 export const homePage = {
+ authorTestimonial: {
+  eyebrow: "KIND WORDS FROM AN AUTHOR",
+  quote: "“Her pacing is thoughtful, and her shifts in tone feel effortless and true to the characters. Cari doesn’t just narrate the book — she gives it breath.”",
+  name: "Susan Appel",
+  role: "Author of",
+  bookTitle: "What the Heart Carries",
+ },
  samples: {
   featuredSampleId: "christian-devotional",
   // Replaces the lorem ipsum heading; editorial wording remains reviewable here.
