@@ -4,7 +4,7 @@ The owner approved publishing the redesign. Home, Audiobooks, About, and Contact
 
 Validation: production build and ESLint passed. Home, About, Contact, and audiobook cards were reviewed at 320px and 390px; navigation, focus, overflow, and card alignment checked. Earlier placeholder-copy and layout notes below are historical and superseded by the implemented content.
 
-Deployment: DigitalOcean App Platform app `cari-vo-site`, component `carilynmae`, auto-deploys `hcf0x9d/carilynmae` branch `main`; build `npm run build`, output `out`, public domain https://carifukura.com. The legacy /voice-work page remains available with canonical audiobook metadata; a permanent host redirect and further SEO enhancements are follow-up work, not release blockers.
+Deployment: DigitalOcean App Platform app `cari-vo-site`, component `carilynmae`, auto-deploys `hcf0x9d/carilynmae` branch `main`; build `npm run build`, output `out`, directory-based page export (`trailingSlash: true`) for direct-route support, public domain https://carifukura.com. The legacy /voice-work page remains available with canonical audiobook metadata; a permanent host redirect and further SEO enhancements are follow-up work, not release blockers.
 
 ---
 
