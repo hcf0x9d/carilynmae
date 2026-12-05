@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { PageShell } from "@/components/layout/PageShell";
-import { SectionIntro } from "@/components/ui/SectionIntro";
 import { Button } from "@/components/ui/Button";
 import {
   contactPage,
   footer,
   getPageDefinition,
-  isExternalLink,
   navigation,
   siteMeta,
 } from "@/content/site";
+
+import "@/styles/contact.css";
 
 const page = getPageDefinition("contact");
 
@@ -28,67 +28,37 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const linkedIn = footer.socialLinks.find((link) => isExternalLink(link.href));
-
   return (
-    <PageShell
-      brandName={siteMeta.name}
-      navigation={navigation}
-      footer={footer}
-    >
-      <section
-        aria-labelledby="contact-page-heading"
-        className="py-[var(--section-y)]"
-      >
-        <Container>
-          <div className="mx-auto max-w-2xl">
-            <SectionIntro
-              eyebrow={contactPage.eyebrow}
-              heading={contactPage.heading}
-              id="contact-page-heading"
-            />
-            <p className="mt-8 text-body text-foreground-muted">
-              {contactPage.intro}
-            </p>
-
-            {contactPage.sections.map((section) => (
-              <div key={section.heading} className="mt-10">
-                <h2 className="font-display text-h3 text-foreground">
-                  {section.heading}
-                </h2>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-body text-foreground-muted">
-                  {section.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+    <div className="contact-page-shell">
+      <PageShell brandName={siteMeta.name} navigation={navigation} footer={footer}>
+        <section className="contact-page" aria-labelledby="contact-page-heading">
+          <Container>
+            <div className="contact-copy">
+              <p className="eyebrow">{contactPage.eyebrow}</p>
+              <h1 id="contact-page-heading">{contactPage.heading}</h1>
+              <div className="contact-prose">
+                {contactPage.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
-            ))}
-
-            {contactPage.responseNote ? (
-              <p className="mt-10 text-body text-foreground-muted">
-                {contactPage.responseNote}
-              </p>
-            ) : null}
-
-            <div className="mt-12 flex flex-col items-start gap-4 border-t border-border/70 pt-10">
-              <Button href={`mailto:${contactPage.email}`}>
-                {contactPage.emailCtaLabel}
-              </Button>
-              {linkedIn ? (
-                <a
-                  href={linkedIn.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-small font-medium text-footer-link transition-colors hover:text-footer-link-hover"
-                >
-                  {contactPage.linkedInLabel} ({linkedIn.label})
-                  <span className="sr-only"> (opens in new tab)</span>
-                </a>
-              ) : null}
+              <div className="contact-actions">
+                <Button href={`mailto:${contactPage.email}`}>{contactPage.emailCtaLabel}</Button>
+                <div className="contact-profiles">
+                {contactPage.profiles.map((profile) => (
+                  <a key={profile.icon} className="contact-profile" href={profile.href} aria-label={profile.label} title={profile.label}>
+                    {profile.icon === "acx" ? (
+                      <span className="contact-acx-mark" aria-hidden="true">acx</span>
+                    ) : (
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8v-4.64c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.72H9.51V9.2h2.83v1.3h.04c.39-.74 1.36-1.52 2.79-1.52 2.98 0 3.58 1.96 3.58 4.5v5.27Z" />
+                      </svg>
+                    )}
+                  </a>
+                ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </Container>
-      </section>
-    </PageShell>
+          </Container>
+        </section>
+      </PageShell>
+    </div>
   );
 }

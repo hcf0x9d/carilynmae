@@ -1,0 +1,80 @@
+.audiobooks-intro { padding-block: var(--spacing-32); }
+.audiobooks-intro-copy { max-width: var(--audiobooks-intro-max); }
+.audiobooks-intro h1 { font-family: var(--font-fraunces), Georgia, serif; font-size: var(--type-h1-size); line-height: var(--type-display-md-leading); letter-spacing: var(--type-display-md-tracking); color: var(--foreground-plum); }
+.audiobooks-intro p:not(.eyebrow) { margin-top: var(--spacing-16); font-size: var(--audiobooks-intro-size); line-height: var(--audiobooks-intro-leading); }
+.audiobooks-intro-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-16); margin-top: var(--spacing-24); }
+.audiobooks-published { scroll-margin-top: var(--spacing-24); padding-bottom: var(--section-y); }
+.audiobooks-collection { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--audiobooks-collection-gap); margin-top: var(--spacing-20); }
+.compact-audiobook { position: relative; transition: box-shadow var(--motion-fast) ease; background: var(--background-elevated); border-radius: var(--radius-card); padding: var(--spacing-16); }
+.compact-book-details { display: flex; align-items: flex-start; height: 100%; gap: var(--spacing-16); margin-bottom: 0; }
+.compact-book-details > div { align-self: stretch; display: flex; flex-direction: column; min-width: 0; }
+.compact-book-details img { width: var(--audiobooks-small-cover); height: auto; flex-shrink: 0; }
+.compact-book-details h3 { font-family: var(--font-fraunces), Georgia, serif; font-size: var(--audiobooks-intro-size); }
+.compact-book-details p { font-size: var(--type-body-sm-size); }
+.compact-book-link { color: inherit; text-decoration: none; }
+.compact-book-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-card); }
+.compact-book-external { display: inline-block; width: var(--spacing-16); height: var(--spacing-16); margin-left: var(--spacing-8); vertical-align: baseline; color: var(--foreground-coral); }
+.compact-audiobook[data-linked="true"]:hover, .compact-audiobook:focus-within { box-shadow: var(--shadow-card-hover); }
+.compact-book-link:focus-visible { outline: none; }
+.compact-book-link:focus-visible::after { box-shadow: var(--focus-plum); }
+@media (prefers-reduced-motion: reduce) { .compact-audiobook { transition: none; } }
+.audiobooks-samples { background: var(--background-soft); padding-block: var(--section-y); scroll-margin-top: var(--spacing-24); }
+.audiobooks-section-intro { text-align: center; }
+.audiobooks-section-intro h2, .audiobooks-faq h2 { color: var(--foreground-plum); }
+.audiobooks-section-intro > p:not(.eyebrow) { margin-top: var(--spacing-20); font-size: var(--audiobooks-intro-size); line-height: var(--audiobooks-intro-leading); }
+.audiobooks-demo-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--spacing-32) var(--spacing-16); margin-top: var(--spacing-20); padding-bottom: var(--spacing-32); }
+.audiobooks-demo-grid .demo-card-heading > div { min-width: 0; }
+.audiobooks-demo-grid .audio-player { margin-top: auto; }
+.audiobooks-process { padding-block: var(--section-y); }
+.audiobooks-process-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--spacing-20); margin-top: var(--spacing-20); }
+.audiobooks-process-grid li { padding: var(--spacing-24); }
+.process-number { display: grid; place-items: center; width: var(--spacing-48); height: var(--spacing-48); border-radius: var(--radius-full); background: var(--background-soft); color: var(--foreground-coral); font-family: var(--font-fraunces), Georgia, serif; font-size: var(--type-heading-md-size); }
+.audiobooks-process-grid h3 { margin-block: var(--about-detail-gap); font-family: var(--font-fraunces), Georgia, serif; font-size: var(--about-detail-heading-size); line-height: var(--about-detail-heading-leading); color: var(--foreground-plum); }
+.audiobooks-process-grid p { font-size: var(--about-detail-body-size); line-height: var(--about-detail-body-leading); }
+.audiobooks-process-action { text-align: center; margin-top: var(--spacing-20); }
+.audiobooks-process-action p { font-size: var(--type-heading-sm-size); font-weight: 600; }
+.audiobooks-process-action .site-button { margin-top: var(--audiobooks-action-gap); }
+.audiobooks-faq { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: var(--spacing-32); padding-left: max(var(--page-gutter), calc((100vw - var(--content-max)) / 2)); }
+.audiobooks-faq-copy { padding-block: var(--section-y); min-width: 0; }
+.faq-accordion { display: grid; gap: var(--spacing-16); margin-top: var(--spacing-20); }
+.faq-card { transition: background-color var(--motion-accordion) var(--ease-accordion); background: var(--background-elevated); border-radius: var(--radius-8); }
+.faq-card[data-open="true"] { background: var(--background-soft); }
+.faq-card button { width: 100%; display: flex; align-items: center; gap: var(--spacing-8); padding: var(--spacing-16); text-align: left; cursor: pointer; border-radius: var(--radius-8); color: var(--foreground-plum); font-family: var(--font-fraunces), Georgia, serif; font-size: var(--type-heading-md-size); line-height: var(--type-heading-md-leading); }
+.faq-chevron { display: grid; place-items: center; width: var(--spacing-24); height: var(--spacing-24); flex-shrink: 0; }
+.faq-chevron img { transform: rotate(-90deg); transition: transform var(--motion-accordion) var(--ease-accordion); }
+.faq-card[data-open="true"] .faq-chevron img { transform: none; }
+.faq-answer { padding: 0 var(--spacing-16) var(--spacing-16) var(--spacing-48); }
+.faq-answer p + p { margin-top: var(--spacing-16); }
+.audiobooks-faq-photo { position: relative; min-height: var(--audiobooks-faq-photo-height); overflow: hidden; }
+.audiobooks-faq-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+@media (min-width: 768px) and (max-width: 1100px) { .audiobooks-demo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .audiobooks-process-grid li { padding-inline: 0; } }
+@media (max-width: 767px) {
+  .audiobooks-demo-grid, .audiobooks-process-grid, .audiobooks-collection, .audiobooks-faq { grid-template-columns: 1fr; }
+  .audiobooks-process-grid li { padding-inline: 0; }
+  .audiobooks-faq { padding-left: 0; gap: 0; }
+  .audiobooks-faq-copy { padding: 0 var(--page-gutter) var(--section-y); }
+  .faq-card button { font-size: var(--type-heading-sm-size); }
+  .audiobooks-faq-photo { min-height: 0; aspect-ratio: 521 / 686; }
+}
+
+/* Grid rows animate intrinsic answer height without a guessed max-height. */
+.faq-panel { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows var(--motion-accordion) var(--ease-accordion), opacity var(--motion-accordion) var(--ease-accordion), visibility 0s var(--motion-accordion); }
+.faq-panel-inner { min-height: 0; overflow: hidden; }
+.faq-card[data-open="true"] .faq-panel { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .faq-panel, .faq-card, .faq-chevron img { transition: none; }
+}
+
+.faq-answer a { color: var(--foreground-coral); text-decoration: underline; text-underline-offset: 0.15em; }
+
+.compact-book-tagline { margin-top: auto; padding-top: var(--spacing-12); color: var(--foreground-secondary); }
+
+
+.compact-book-details .book-subtitle { margin-top: 0; margin-bottom: var(--spacing-8); }
+
+@media (max-width: 767px) {
+  .compact-book-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); height: auto; align-items: start; }
+  .compact-book-details > div { display: contents; }
+  .compact-book-details img { width: 100%; }
+  .compact-book-tagline { grid-column: 1 / -1; margin-top: 0; padding-top: 0; }
+}

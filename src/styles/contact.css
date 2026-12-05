@@ -1,0 +1,13 @@
+.contact-page-shell { display: flex; flex-direction: column; min-height: 100svh; }
+.contact-page-shell > main { flex: 1; }
+.contact-page { padding-block: var(--section-y); }
+.contact-copy { max-width: var(--contact-copy-max); }
+.contact-copy h1 { font-family: var(--font-fraunces), Georgia, serif; font-size: var(--type-h1-size); line-height: var(--type-display-md-leading); letter-spacing: var(--type-display-md-tracking); color: var(--foreground-plum); }
+.contact-prose { margin-top: var(--spacing-24); font-size: var(--type-body-md-size); line-height: var(--type-body-md-leading); }
+.contact-prose p + p { margin-top: var(--spacing-24); }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-16); margin-top: var(--spacing-32); }
+.contact-profiles { display: flex; gap: var(--spacing-8); }
+.contact-profile { display: inline-flex; align-items: center; justify-content: center; width: var(--spacing-48); height: var(--spacing-48); color: var(--foreground-coral); border-radius: var(--radius-4); }
+.contact-profile:hover { color: var(--foreground-plum); background: var(--background-soft); }
+.contact-profile svg { width: var(--spacing-24); height: var(--spacing-24); }
+.contact-acx-mark { font-family: var(--font-dm-sans), sans-serif; font-size: var(--type-heading-sm-size); font-weight: 700; letter-spacing: -.05em; }

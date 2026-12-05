@@ -2,19 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { PageShell } from "@/components/layout/PageShell";
-import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
-import { SectionIntro } from "@/components/ui/SectionIntro";
-import {
-  about,
-  aboutPage,
-  footer,
-  getPageDefinition,
-  navigation,
-  siteMeta,
-  studio,
-  testimonials,
-  testimonialsContent,
-} from "@/content/site";
+import { AboutBackgroundColumn } from "@/components/sections/AboutBackgroundColumn";
+import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
+import { about, aboutPage, footer, getPageDefinition, navigation, siteMeta } from "@/content/site";
+import "@/styles/about.css";
 
 const page = getPageDefinition("about");
 
@@ -33,108 +24,44 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <PageShell
-      brandName={siteMeta.name}
-      navigation={navigation}
-      footer={footer}
-    >
-      <section
-        aria-labelledby="about-page-heading"
-        className="py-[var(--section-y)]"
-      >
-        <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <SectionIntro
-                eyebrow={about.eyebrow}
-                heading={about.heading}
-                id="about-page-heading"
-              />
-              <div className="mt-8 max-w-prose space-y-5 text-body text-foreground-muted">
-                {about.paragraphs.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-            <div>
-              <div
-                className="relative aspect-[4/5] overflow-hidden shadow-[var(--shadow-soft)]"
-                style={{ borderRadius: "var(--radius-about-image)" }}
-              >
-                <Image
-                  src={about.image.src}
-                  alt={about.image.alt}
-                  width={about.image.width}
-                  height={about.image.height}
-                  className="h-full w-full object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
+    <PageShell brandName={siteMeta.name} navigation={navigation} footer={footer}>
+      <section className="about-page-hero" aria-labelledby="about-page-heading">
+        <Container className="about-page-grid">
+          <Image className="about-page-portrait" src={about.image.src} alt={about.image.alt}
+            width={about.image.width} height={about.image.height}
+            sizes="(max-width: 767px) 90vw, 366px" priority />
+          <div>
+            <p className="eyebrow">{about.eyebrow}</p>
+            <h1 id="about-page-heading" className="about-page-title">{about.heading}</h1>
+            <div className="about-page-intro about-prose">
+              {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </div>
         </Container>
       </section>
-
-      <section
-        aria-labelledby="approach-heading"
-        className="bg-background-elevated py-[var(--section-y)]"
-      >
-        <Container>
-          <div className="mx-auto max-w-3xl">
-            <h2
-              id="approach-heading"
-              className="font-display text-h2 text-foreground"
-            >
-              {aboutPage.approach.heading}
-            </h2>
-            <div className="mt-6 space-y-5 text-body text-foreground-muted">
-              {aboutPage.approach.paragraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
+      <section className="about-page-approach" aria-labelledby="approach-heading">
+        <Container className="about-page-grid">
+          <div>
+            <p className="eyebrow">{aboutPage.approach.eyebrow}</p>
+            <h2 id="approach-heading" className="section-title">{aboutPage.approach.heading}</h2>
+          </div>
+          <div className="about-prose about-approach-copy">
+            {aboutPage.approach.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </Container>
       </section>
-
-      {/* Deep-linkable studio section: /about#studio */}
-      <section
-        id="studio"
-        aria-labelledby="studio-heading"
-        className="scroll-mt-20 py-[var(--section-y)]"
-      >
-        <Container>
-          <div className="mx-auto max-w-3xl">
-            <SectionIntro
-              eyebrow="Studio"
-              heading={studio.heading}
-              description={studio.intro}
-              id="studio-heading"
-            />
-            <div className="mt-12 space-y-12">
-              {studio.sections.map((section) => (
-                <section
-                  key={section.id}
-                  aria-labelledby={`studio-${section.id}`}
-                >
-                  <h3
-                    id={`studio-${section.id}`}
-                    className="font-display text-h3 text-foreground"
-                  >
-                    {section.heading}
-                  </h3>
-                  <div className="mt-4 space-y-4 text-body text-foreground-muted">
-                    {section.paragraphs.map((paragraph, index) => (
-                      <p key={index}>{paragraph}</p>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
+      <section className="about-page-background" aria-labelledby="background-heading">
+        <Container className="about-background-container">
+          <div className="about-background-heading">
+            <p className="eyebrow">{aboutPage.background.eyebrow}</p>
+            <h2 id="background-heading" className="section-title">{aboutPage.background.heading}</h2>
+          </div>
+          <div className="about-background-columns">
+            {aboutPage.background.columns.map((column) => <AboutBackgroundColumn key={column.id} content={column} />)}
           </div>
         </Container>
       </section>
-
-      <TestimonialsSection content={testimonialsContent} items={testimonials} />
+      <ContactCtaSection content={aboutPage.cta} />
     </PageShell>
   );
 }

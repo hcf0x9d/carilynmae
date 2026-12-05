@@ -1,0 +1,29 @@
+/* About frame 451:3079. Unbound Figma values are named proposals in tokens.css. */
+.about-page-grid { display: grid; grid-template-columns: var(--about-portrait-width) minmax(0, 1fr); gap: var(--spacing-64); align-items: center; }
+.about-page-hero { padding-block: var(--spacing-32); }
+.about-page-portrait { width: 100%; height: auto; border-radius: var(--about-portrait-radius); }
+.about-page-title { font-family: var(--font-fraunces), Georgia, serif; font-size: var(--type-h1-size); line-height: var(--type-display-md-leading); letter-spacing: var(--type-display-md-tracking); font-weight: 400; color: var(--foreground-plum); }
+.about-page-hero .eyebrow { color: var(--colors-coral-270); }
+.about-page-intro { margin-top: var(--spacing-24); }
+.about-prose p + p { margin-top: var(--spacing-16); }
+.about-page-approach { background: var(--background-soft); padding-block: var(--section-y); }
+.about-page-approach .about-page-grid { align-items: start; }
+.about-page-approach h2, .about-page-background h2 { color: var(--foreground-plum); }
+.about-approach-copy { padding-top: var(--about-copy-offset); }
+.about-page-background { padding-block: var(--section-y); }
+.about-background-heading { text-align: left; }
+.about-background-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-40); margin-top: var(--spacing-40); }
+.about-background-column { padding-top: var(--spacing-24); border-top: var(--border-width) solid var(--about-panel-divider); scroll-margin-top: var(--spacing-24); font-size: var(--type-body-md-size); line-height: var(--type-body-md-leading); }
+.about-background-column h3 { font-family: var(--font-fraunces), Georgia, serif; font-size: var(--type-heading-md-size); line-height: var(--type-heading-md-leading); font-weight: 400; color: var(--foreground-plum); margin-bottom: var(--spacing-20); }
+.about-background-column .about-prose { color: var(--foreground-secondary); }
+@media (min-width: 768px) and (max-width: 1100px) {
+  .about-background-columns { grid-template-columns: 1fr; gap: var(--spacing-32); }
+  .about-background-column { display: grid; grid-template-columns: 1fr 2fr; gap: var(--spacing-32); }
+}
+@media (max-width: 767px) {
+  .about-page-grid { grid-template-columns: 1fr; gap: var(--spacing-24); }
+  .about-page-portrait { max-width: var(--about-portrait-width); margin-inline: auto; }
+  .about-approach-copy { padding-top: 0; }
+  .about-background-columns { grid-template-columns: 1fr; gap: var(--spacing-32); margin-top: var(--spacing-32); }
+
+}

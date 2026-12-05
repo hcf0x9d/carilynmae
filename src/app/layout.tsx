@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { siteMeta } from "@/content/site";
+import { interfaceCopy, siteMeta } from "@/content/site";
 import "./globals.css";
+import "../styles/tokens.css";
+import "../styles/home.css";
 
-const inter = localFont({
-  src: "../fonts/InterVariable.woff2",
-  variable: "--font-inter",
+const dmSans = localFont({
+  src: "../fonts/DMSans.ttf",
+  variable: "--font-dm-sans",
   display: "swap",
   weight: "100 900",
 });
 
-const playfair = localFont({
-  src: "../fonts/PlayfairRomanVF.woff2",
-  variable: "--font-playfair",
+const fraunces = localFont({
+  src: "../fonts/Fraunces.ttf",
+  variable: "--font-fraunces",
   display: "swap",
-  weight: "360 900",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {
@@ -50,9 +52,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} h-full`}
+      className={`${dmSans.variable} ${fraunces.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col antialiased">{children}</body>
+      <body className="min-h-full flex flex-col antialiased">
+      <a
+        href="#main"
+        className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-md focus-visible:bg-background-elevated focus-visible:px-4 focus-visible:py-2 focus-visible:text-small focus-visible:shadow-lg"
+      >
+        {interfaceCopy.skipToContent}
+      </a>
+        {children}
+      </body>
     </html>
   );
 }

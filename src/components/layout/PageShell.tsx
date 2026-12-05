@@ -17,14 +17,8 @@ export function PageShell({
 }: PageShellProps) {
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background-elevated focus:px-4 focus:py-2 focus:text-small focus:shadow-lg"
-      >
-        Skip to main content
-      </a>
       <SiteHeader brandName={brandName} navigation={navigation} />
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
       <Footer content={footer} />
     </>
   );

@@ -36,7 +36,7 @@ export type SiteMeta = {
  */
 
 /** Real site destinations. App Router remains the source of truth for routes. */
-export type SiteRoute = "/" | "/voice-work" | "/about" | "/contact";
+export type SiteRoute = "/" | "/audiobooks" | "/voice-work" | "/about" | "/contact";
 
 export type PageDefinition = {
   id: "home" | "voice-work" | "about" | "contact";
@@ -52,27 +52,27 @@ export const pages: PageDefinition[] = [
     id: "home",
     path: "/",
     navLabel: "Home",
-    title: "Cari Fukura | Christian Fiction Audiobook Narrator",
+    title: "Christian Fiction Audiobook Narrator | Cari Fukura",
     description:
-      "Warm, thoughtful audiobook narration for Christian fiction and inspirational stories.",
+      "I'm Cari Fukura, an audiobook narrator of fiction and nonfiction with a special love for Christian fiction. Listen to my samples and explore my published work.",
     showInNavigation: true,
   },
   {
     id: "voice-work",
-    path: "/voice-work",
-    navLabel: "Voice work",
-    title: "Voice Work | Cari Fukura",
+    path: "/audiobooks",
+    navLabel: "Audiobooks",
+    title: "Audiobook Narration & Voice Samples | Cari Fukura",
     description:
-      "Published audiobook narration and curated demos by Cari Fukura — Christian fiction, inspirational memoir, and faith-centered storytelling.",
+      "Listen to my audiobook narration samples, explore my published titles, and learn about working with me on fiction and nonfiction audiobooks.",
     showInNavigation: true,
   },
   {
     id: "about",
     path: "/about",
     navLabel: "About",
-    title: "About Cari Fukura | Audiobook Narrator",
+    title: "About Cari Fukura | Audiobook Narrator & Voice Artist",
     description:
-      "Learn about Cari Fukura’s narration background, storytelling approach, and home studio.",
+      "I'm Cari Fukura, an audiobook narrator and voice artist. Get to know my background, how I approach narration, and my recording studio.",
     showInNavigation: true,
   },
   {
@@ -81,7 +81,7 @@ export const pages: PageDefinition[] = [
     navLabel: "Contact",
     title: "Contact Cari Fukura",
     description:
-      "Contact Cari Fukura about audiobook narration for Christian fiction and inspirational stories.",
+      "Have an audiobook in the works? I'd love to hear about your book and talk about whether my voice is a good fit.",
     showInNavigation: true,
   },
 ];
@@ -137,10 +137,10 @@ export type HomepageSectionsContent = {
 export const homepageSections: HomepageSectionsContent = {
   featuredAudiobooks: {
     heading: "Featured Audiobooks",
-    description: "Published narration in Christian and inspirational fiction.",
+    description: "Explore my published narration in Christian and inspirational fiction.",
     cta: {
       label: "View all audiobooks",
-      href: "/voice-work",
+      href: "/audiobooks",
     },
   },
   demos: {
@@ -148,13 +148,13 @@ export const homepageSections: HomepageSectionsContent = {
     description: undefined,
     cta: {
       label: "Listen to all demos",
-      href: "/voice-work",
+      href: "/audiobooks",
     },
   },
   about: {
     heading: "A voice grounded in story",
     description:
-      "An audiobook narrator with formal training and a deep love for Christian fiction and inspirational storytelling.",
+      "I'm an audiobook narrator with formal training and a deep love for Christian fiction and inspirational storytelling.",
     cta: {
       label: "Get in touch",
       href: "/contact",
@@ -186,16 +186,24 @@ export type HeroContent = {
 export type AudiobookStatus = "published" | "in-production" | "coming-soon";
 
 export type AudiobookItem = {
+  tagline?: string;
+  subtitle?: string;
+  narrators?: string;
   id: string;
   title: string;
   author: string;
+  /** Editorial status, changed explicitly when the audiobook is released. */
   status: AudiobookStatus;
+  /** Layout-preview entry; replace with confirmed book details before launch. */
+  isPlaceholder?: boolean;
   publisher?: string;
   genre?: string;
   description: string;
   /** Shorter blurb for homepage / list cards when `description` is the full synopsis. */
   summary?: string;
   coverImage: {
+    /** Book edition used for this cover artwork. */
+    sourceUrl?: string;
     src: string;
     alt: string;
     width: number;
@@ -336,11 +344,16 @@ export type AboutContent = {
   };
 };
 
+export type AboutBackgroundColumn = {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+};
+
 export type AboutPageContent = {
-  approach: {
-    heading: string;
-    paragraphs: string[];
-  };
+  approach: { eyebrow: string; heading: string; paragraphs: string[] };
+  background: { eyebrow: string; heading: string; columns: AboutBackgroundColumn[] };
+  cta: ContactCtaContent;
 };
 
 /** Visible page-intro copy (metadata lives in the page registry). */
@@ -357,21 +370,13 @@ export type AuditionCtaContent = {
   button: Cta;
 };
 
-export type ContactPageSection = {
-  heading: string;
-  items: string[];
-};
-
 export type ContactPageContent = {
   eyebrow: string;
   heading: string;
-  intro: string;
-  sections: ContactPageSection[];
+  paragraphs: string[];
   email: string;
   emailCtaLabel: string;
-  linkedInLabel: string;
-  /** Set when a real response-time expectation is established. */
-  responseNote?: string;
+  profiles: (Cta & { icon: "acx" | "linkedin" })[];
 };
 
 export type ContactCtaContent = {
@@ -471,50 +476,178 @@ export const siteMeta: SiteMeta = {
 };
 
 export const hero: HeroContent = {
-  heading: "Audiobook Narrator for Christian Fiction & Inspirational Stories",
+  heading: "Audiobook narration for stories with heart.",
   subheading:
-    "Warm, thoughtful narration for stories of faith, hope, and emotional depth—bringing characters and meaningful moments to life for listeners.",
+    "Hi, I'm Cari! I narrate fiction and nonfiction, with a special love for Christian fiction and inspirational stories.",
   primaryCta: { label: "Listen to samples", href: "#samples" },
-  secondaryCta: { label: "Get in touch", href: "/contact" },
+  secondaryCta: { label: "Let's talk", href: "/contact" },
 
   image: {
-    src: "/images/cari-hero.webp",
+    src: "/images/design/hero.webp",
     alt: "Cari Fukura outdoors in warm golden-hour light, welcoming and approachable",
-    width: 1920,
-    height: 1080,
+    width: 1509,
+    height: 800,
   },
 };
 
 export const audiobooks: AudiobookItem[] = [
   {
-    id: "what-the-heart-carries",
-    title: "What the Heart Carries",
-    author: "Susan Appel",
-    status: "published",
-    publisher: "Hearthstone Audio",
-    genre: "Christian Fiction / Inspirational Fiction",
-    summary:
-      "A published narration in Christian and inspirational fiction — recorded with warmth, emotional honesty, and respect for the story’s quiet, faith-centered heart.",
-    description:
-      "One secret. Two lives forever changed.\n\nStephanie grew up cherished yet haunted by questions no one would answer. Carmine’s life, in contrast, was marked by tumult, loss, and an unrelenting search for belonging. They lived as strangers, unaware of each other’s existence—until fate, and a single phone call, brought the truth crashing in. Their discovery binds them in an instant—and alters everything. What the Heart Carries traces their breathtaking discovery and the devastating tragedy that followed.",
-    coverImage: {
-      src: "/images/audiobooks/what-the-heart-carries.webp",
-      alt: "Cover art for What the Heart Carries audiobook",
-      width: 880,
-      height: 1360,
+    "id": "where-shall-i-flee",
+    "tagline": "Emotionally rich historical storytelling with nuanced character voices.",
+    "title": "Where Shall I Flee?",
+    "subtitle": "",
+    "author": "Anne Clare",
+    "narrators": "Cari Fukura",
+    "publisher": "Self-Published",
+    "publishedDate": "Nov 1, 2021",
+    "runtime": "10h 22m",
+    "description": "Historical fiction demands more than reading the words on the page. It calls for distinct character voices, emotional restraint, and the ability to convey both the intimacy of personal struggle and the weight of a larger historical moment. In Where Shall I Flee?, I bring those elements together through nuanced character work and emotionally grounded storytelling, balancing the courage, fear, faith, and uncertainty of wartime life.",
+    "status": "coming-soon",
+    "featured": false,
+    "coverImage": {
+      "src": "/images/audiobooks/where-shall-i-flee-book.jpg",
+      "alt": "Book cover for Where Shall I Flee?",
+      "width": 333,
+      "height": 500,
+      "sourceUrl": "https://www.amazon.com/dp/B09HMLGC4X"
     },
-    publishedDate: "Autumn 2026",
-    runtime: "9h 15m",
-    listenLabel: "Listen to a sample",
-    // audioSampleSrc: TODO — add path when sample is ready
-    links: [
-      {
-        label: "Listen on Audible",
-        href: "https://www.audible.com/pd/B0H7SW2DFN/?source_code=AUDFPWS0223189MWU-BK-ACX0-519123&ref=acx_bty_BK_ACX0_519123_pd_us",
-      },
-    ],
-    featured: true,
+    "links": []
   },
+  {
+    "id": "heir-apparently",
+    "tagline": "Distinctive characters, playful wit, and expressive ensemble narration.",
+    "title": "Heir, Apparently",
+    "subtitle": "The Crimson Code, Book 1",
+    "author": "Kristen Painter",
+    "narrators": "Cari Fukura",
+    "publisher": "Sugar Skull Books LLC",
+    "publishedDate": "November 30, 2026",
+    "runtime": "7h 50m",
+    "description": "A lively ensemble cast, sharp humor, and a heroine with plenty of personality make this a wonderful showcase for character-driven narration. I bring MJ Fontenot and the colorful inhabitants of her supernatural New Orleans world to life with distinct voices, expressive dialogue, and a balance of comedic timing and emotional warmth.",
+    "status": "published",
+    "featured": true,
+    "coverImage": {
+      "src": "/images/audiobooks/heir-apparently-book.jpg",
+      "alt": "Book cover for Heir, Apparently",
+      "width": 333,
+      "height": 500,
+      "sourceUrl": "https://www.amazon.com/dp/B0HGMVDZ8Q"
+    },
+    "links": [
+      {
+        "label": "Listen to the audiobook",
+        "href": "https://www.audible.com/pd/B0HMJKPS17"
+      }
+    ]
+  },
+  {
+    "id": "bad-heir-day",
+    "tagline": "Familiar voices, evolving characters, and lively series storytelling.",
+    "title": "Bad Heir Day",
+    "subtitle": "The Crimson Code, Book 2",
+    "author": "Kristen Painter",
+    "narrators": "Cari Fukura",
+    "publisher": "Sugar Skull Books LLC",
+    "publishedDate": "December 31, 2026",
+    "runtime": "8h 01m",
+    "description": "Returning characters require consistency, familiarity, and room for development. In this second Crimson Code installment, I continue the established character voices while allowing the relationships and personalities to evolve. This performance highlights my ability to sustain character continuity across a series while delivering humor, lively dialogue, and an engaging ensemble performance.",
+    "status": "coming-soon",
+    "featured": false,
+    "coverImage": {
+      "src": "/images/audiobooks/bad-heir-day-book.jpg",
+      "alt": "Book cover for Bad Heir Day",
+      "width": 333,
+      "height": 500,
+      "sourceUrl": "https://www.amazon.com/dp/B0HGMTP13M"
+    },
+    "links": [
+      {
+        "label": "Listen to the audiobook",
+        "href": "https://www.audible.com/pd/B0HRMTJ9P4"
+      }
+    ]
+  },
+  {
+    "id": "north",
+    "tagline": "Dual-narration storytelling with emotional depth and suspense.",
+    "title": "North",
+    "subtitle": "The Hunt for Alan Martin, Book 1",
+    "author": "Susan May Warren",
+    "narrators": "Mason Yi and Cari Fukura",
+    "publisher": "SDG Publishing",
+    "publishedDate": "August 12, 2026",
+    "runtime": "5h 55m",
+    "description": "Dual narration requires a collaborative approach to storytelling, with each narrator contributing a distinct perspective to a unified listening experience. This Christian romantic suspense production demonstrates my experience working within a dual-narrator format, bringing emotional depth, character perspective, and dramatic momentum to my portion of the story.",
+    "status": "published",
+    "featured": false,
+    "coverImage": {
+      "src": "/images/audiobooks/north-book.jpg",
+      "alt": "Book cover for North",
+      "width": 324,
+      "height": 500,
+      "sourceUrl": "https://www.amazon.com/dp/B0GLLBFH3K"
+    },
+    "links": [
+      {
+        "label": "Listen to the audiobook",
+        "href": "https://www.audible.com/pd/B0HDZQBX1K"
+      }
+    ]
+  },
+  {
+    "id": "what-the-heart-carries",
+    "tagline": "Warm, heartfelt narration that honors faith, family, and redemption.",
+    "title": "What the Heart Carries",
+    "subtitle": "One Secret, Two Lives",
+    "author": "Susan Appel",
+    "narrators": "Cari Fukura",
+    "publisher": "Lucid Books",
+    "publishedDate": "July 7, 2026",
+    "runtime": "5h 55m",
+    "description": "Some stories call for a quieter kind of performance—one that allows emotion to unfold without overwhelming it. In this faith-centered story of family, loss, and redemption, I focused on warmth, sincerity, and emotional honesty. This narration highlights my ability to handle sensitive material with nuance while honoring the heart of an inspirational story.",
+    "status": "published",
+    "featured": false,
+    "coverImage": {
+      "src": "/images/audiobooks/what-the-heart-carries-book.jpg",
+      "alt": "Book cover for What the Heart Carries",
+      "width": 324,
+      "height": 500,
+      "sourceUrl": "https://www.amazon.com/dp/163296967X"
+    },
+    "links": [
+      {
+        "label": "Listen to the audiobook",
+        "href": "https://www.audible.com/pd/B0H7SW2DFN"
+      }
+    ]
+  },
+  {
+    "id": "experience-the-florida-keys",
+    "tagline": "Clear, engaging nonfiction narration with an inviting conversational style.",
+    "title": "Experience the Florida Keys",
+    "subtitle": "Island Drives, Coral Reefs & Tropical Sunsets",
+    "author": "Brian Armstrong",
+    "narrators": "Cari Fukura",
+    "publisher": "Indie",
+    "publishedDate": "May 15, 2026",
+    "runtime": "3h 38m",
+    "description": "Nonfiction narration calls for clarity, natural pacing, and an engaging delivery that makes information easy to absorb. In this travel guide, I bring an approachable, conversational quality to practical information and destination details, helping listeners stay engaged while exploring the history, landscapes, and experiences of the Florida Keys.",
+    "status": "published",
+    "featured": false,
+    "coverImage": {
+      "src": "/images/audiobooks/experience-the-florida-keys-book.jpg",
+      "alt": "Book cover for Experience the Florida Keys",
+      "width": 322,
+      "height": 500,
+      "sourceUrl": "https://www.amazon.com/dp/B0GTX8JHCR"
+    },
+    "links": [
+      {
+        "label": "Listen to the audiobook",
+        "href": "https://www.audible.com/pd/B0H1S8GHV5"
+      }
+    ]
+  }
 ];
 
 const demoThumb = {
@@ -531,7 +664,7 @@ export const demoSamples: SampleItem[] = [
     playerLabel: "Christian Devotional Sample",
     audioSrc: "/audio/christian-devotional-reflection.mp3",
     description:
-      "Warm, reflective narration with gentle pacing — drawn from memoir material with an intimate, grounded tone.",
+      "I bring a warm, reflective tone and gentle pacing to this memoir excerpt.",
     demoCategory: "christian-inspirational",
     featured: true,
     portfolioEyebrow: "Reflective Memoir",
@@ -549,7 +682,7 @@ export const demoSamples: SampleItem[] = [
     playerLabel: "Fiction Dialogue Sample",
     audioSrc: "/audio/fiction-dialogue.mp3",
     description:
-      "A conversational exchange between two characters with distinct voices and emotionally grounded interaction.",
+      "I give each character a distinct voice while keeping this exchange conversational and emotionally grounded.",
     demoCategory: "fiction-dialogue",
     featured: true,
     thumbnail: demoThumb,
@@ -570,7 +703,7 @@ export const demoSamples: SampleItem[] = [
     playerLabel: "Historical Fiction Sample",
     audioSrc: "/audio/historicalfiction-dialogue.mp3",
     description:
-      "Character dialogue with a gentle Midwestern influence, shaped for a historical setting.",
+      "I bring a gentle Midwestern influence to this character dialogue, shaping the voices for a historical setting.",
     demoCategory: "historical-fiction",
     thumbnail: demoThumb,
     highlights: [
@@ -590,7 +723,7 @@ export const demoSamples: SampleItem[] = [
     playerLabel: "Travel & Culture Sample",
     audioSrc: "/audio/nonfiction-informative.mp3",
     description:
-      "Clear, approachable narration with conversational pacing and steady information delivery.",
+      "I use a clear, conversational delivery to make this nonfiction excerpt easy to follow.",
     demoCategory: "nonfiction",
     thumbnail: demoThumb,
     highlights: [
@@ -620,7 +753,7 @@ export const voiceWorkPage: VoiceWorkPageContent = {
     heading: "Giving sacred words a",
     headingAccent: "thoughtful voice.",
     description:
-      "I specialize in Christian fiction, inspirational memoir, and faith-centered storytelling. Recordings are completed from my professional, purpose-built home studio, delivering acoustic warmth and emotional honesty that honors the heart of your message.",
+      "I specialize in Christian fiction, inspirational memoir, and faith-centered storytelling. I record from my professional, purpose-built home studio, bringing acoustic warmth and emotional honesty that honors the heart of your message.",
     image: {
       src: "/images/voice-work/hero-desk.webp",
       alt: "Headphones resting on a stack of books beside a plant on a sunlit desk",
@@ -635,7 +768,7 @@ export const voiceWorkPage: VoiceWorkPageContent = {
   demos: {
     heading: "Curated Narration Demos",
     description:
-      "Professionally produced samples spanning reflective inspirational narration, character dialogue, and clear nonfiction delivery.",
+      "Listen to my samples of reflective inspirational narration, character dialogue, and clear nonfiction delivery.",
   },
   behindTheMic: {
     eyebrow: "Behind the Mic",
@@ -669,50 +802,80 @@ export const voiceWorkPage: VoiceWorkPageContent = {
 export const audiobooksPortfolioGrowth: AudiobookPortfolioGrowthContent = {
   heading: "A growing collection",
   description:
-    "More narration projects are in development. As new titles reach listeners, they’ll join this page — each one representing a collaboration built on warmth, clarity, and care for the author’s voice.",
+    "I'm working on more narration projects. I'll share new titles here as they reach listeners, each one a collaboration shaped by care for the author's voice.",
 };
 
 export const customAuditionCta: AuditionCtaContent = {
   heading: "Need something specific?",
   description:
-    "If you’re evaluating Cari for a project and would like to hear a particular tone, character style, or passage, she’s happy to provide a short custom audition.",
+    "If you’re considering me for a project and would like to hear a particular tone, character style, or passage, I’m happy to provide a short custom audition.",
   button: { label: "Request a custom audition", href: "/contact" },
 };
 export const about: AboutContent = {
-  eyebrow: "About",
-  heading: "An audiobook narrator with a passion for storytelling",
+  eyebrow: "A LITTLE ABOUT ME",
+  heading: "Hi, I'm Cari.",
   paragraphs: [
-    "I'm an audiobook narrator with formal vocal training and a deep love for bringing written words to life. Christian fiction and inspirational stories are where I feel most at home — work that asks for warmth, emotional honesty, and respect for the author's voice.",
-    "My goal is simple: to honor your story and connect with listeners in a way that feels genuine, warm, and human.",
+    "I'm an audiobook narrator with a particular love for Christian fiction and stories filled with interesting people, complicated relationships, and a little bit of everything life throws at us. I've always loved a good story, but there's something especially fun about getting to be the person who tells it.",
+    "As a narrator, I get to spend time with characters, figure out how they speak, and find the rhythm of a story as it unfolds. And while I love the recording side of things, what keeps me interested is the story itself.",
   ],
   image: {
-    src: "/images/cari-headshot.webp",
-    alt: "Cari Fukura portrait with soft natural light",
-    width: 800,
-    height: 900,
+    src: "/images/design/about-portrait.webp",
+    alt: "Cari Fukura standing outdoors among trees",
+    width: 366,
+    height: 365,
   },
 };
 
 export const aboutPage: AboutPageContent = {
   approach: {
-    heading: "Narration approach",
+    eyebrow: "THE WORK",
+    heading: "How I Approach a Book",
     paragraphs: [
-      "Narration starts with respect for the story. Before recording, I spend time with the manuscript to understand its characters, pacing, and emotional arc, so the performance feels true to what the author intended.",
-      "In the booth, my focus is warmth and honesty: natural, distinct character voices, steady pacing, and a tone that serves the story rather than performing over it.",
+      "Before I record, I want to understand the people in the story. Who's speaking? What's happening in the scene? And what might the characters be leaving unsaid?",
+      "Those details help shape my choices about pacing, tone, and dialogue. If I've done my job well, listeners won't be thinking about my performance. They'll be caught up in the story.",
     ],
+  },
+  background: {
+    eyebrow: "BACKGROUND & RECORDING",
+    heading: "A Little About My Work.",
+    columns: [
+      {
+        id: "performance-background",
+        heading: "Performance Background",
+        paragraphs: ["I have a B.A. in Vocal Performance, and my background includes stage acting, educational public speaking, and voice coaching."],
+      },
+      {
+        id: "voice-work",
+        heading: "Voice Work",
+        paragraphs: ["Beyond audiobooks, I've provided narration for educational and training videos, product announcements, and other voice-over projects."],
+      },
+      {
+        id: "studio",
+        heading: "Recording & Production",
+        paragraphs: [
+          "From my home studio, I handle recording, editing, proofing, and mastering. I'm also happy to collaborate with an existing production team.",
+        ],
+      },
+    ],
+  },
+  cta: {
+    eyebrow: "LET'S WORK TOGETHER",
+    heading: "I'd Love to Hear About Your Book",
+    description: "If you're working on an audiobook and think my voice might be a good fit, let's talk.",
+    button: { label: "Get in Touch", href: "/contact" },
   },
 };
 
 export const studio: StudioContent = {
   heading: "Studio",
   intro:
-    "A dedicated home studio for audiobook narration, built for clarity, consistency, and professional delivery.",
+    "I record in my dedicated home studio, with a focus on clarity, consistency, and professional delivery.",
   sections: [
     {
       id: "home-studio",
       heading: "Home Studio",
       paragraphs: [
-        "Recording from a purpose-built home studio designed for long-form audiobook narration.",
+        "I record from a purpose-built home studio designed for long-form audiobook narration.",
         "TODO — Add details about studio treatment, recording environment, and noise isolation when confirmed.",
       ],
     },
@@ -721,7 +884,7 @@ export const studio: StudioContent = {
       heading: "Equipment",
       paragraphs: [
         "TODO — List microphone, interface, headphones, and software once confirmed.",
-        "Equipment is chosen for clean, consistent capture suited to fiction and inspirational narration.",
+        "I choose my equipment for clean, consistent capture suited to fiction and inspirational narration.",
       ],
     },
     {
@@ -737,9 +900,9 @@ export const studio: StudioContent = {
       id: "production-standards",
       heading: "Production Standards",
       paragraphs: [
-        "Deliverables prepared to meet ACX and publisher audiobook requirements.",
+        "I prepare deliverables to meet ACX and publisher audiobook requirements.",
         "TODO — Confirm exact technical specs (sample rate, bit depth, noise floor) before publishing.",
-        "Files delivered clean, consistently leveled, and ready for post-production or direct upload.",
+        "I deliver clean, consistently leveled files ready for post-production or direct upload.",
       ],
     },
     {
@@ -748,40 +911,25 @@ export const studio: StudioContent = {
       paragraphs: [
         "Turnaround varies by project length and schedule.",
         "TODO — Add typical per-finished-hour or weekly pace expectations once established.",
-        "Rush timelines discussed on a project-by-project basis.",
+        "I'm happy to discuss rush timelines for individual projects.",
       ],
     },
   ],
 };
 
 export const contactPage: ContactPageContent = {
-  eyebrow: "Contact",
-  heading: "Let’s talk about your audiobook",
-  intro:
-    "If you’re an author, publisher, or rights holder with a Christian fiction or inspirational title, I’d love to hear from you. A short note about your book is enough to start the conversation.",
-  sections: [
-    {
-      heading: "Projects I welcome",
-      items: [
-        "Christian fiction and inspirational fiction audiobooks",
-        "Faith-based memoir and devotional narration",
-        "Publisher and rights-holder audiobook inquiries",
-      ],
-    },
-    {
-      heading: "Helpful details to include",
-      items: [
-        "A brief description of the book and its genre",
-        "Approximate word count or finished length",
-        "Your timeline or production schedule",
-        "Whether you’d like a custom audition sample",
-      ],
-    },
+  eyebrow: "CONTACT",
+  heading: "Let's talk.",
+  paragraphs: [
+    "Have an audiobook or voice-over project in mind? I'd love to hear about it.",
+    "If you're reaching out about a book, it's helpful to include the genre, approximate word count, and your timeline. Don't worry if you don't have all the details figured out yet.",
   ],
   email: "hello@carifukura.com",
-  emailCtaLabel: "Email hello@carifukura.com",
-  linkedInLabel: "Connect on LinkedIn",
-  // responseNote: TODO — add expected response time once established.
+  emailCtaLabel: "Email me",
+  profiles: [
+    { label: "Cari Fukura on ACX", href: "https://www.acx.com/narrator?p=A17LWQRXFCIBK", icon: "acx" },
+    { label: "Cari Fukura on LinkedIn", href: "https://www.linkedin.com/in/cari-fukura", icon: "linkedin" },
+  ],
 };
 
 export const contactCta: ContactCtaContent = {
@@ -803,37 +951,37 @@ export const services: ServicesContent = {
       id: "audiobook",
       title: "Audiobook Narration",
       description:
-        "Fiction and non-fiction narration with emotional depth and authenticity. Bringing characters and stories to life for listeners.",
+        "I narrate fiction and nonfiction, bringing characters and stories to life with emotional depth and authenticity.",
       icon: "book",
-      href: "/voice-work",
+      href: "/audiobooks",
       slug: "audiobook-narration",
       seoTitle: "Audiobook Narrator",
       seoDescription:
-        "Warm, thoughtful audiobook narration for fiction and non-fiction titles.",
+        "I bring warm, thoughtful narration to fiction and nonfiction audiobooks.",
     },
     {
       id: "elearning",
       title: "E-Learning & Training Content",
       description:
-        "Clear, engaging narration for corporate training, online courses, and educational materials that keeps learners focused.",
+        "I bring clear, engaging narration to corporate training, online courses, and educational materials to help keep learners focused.",
       icon: "camera",
       href: "/contact",
       slug: "e-learning",
       seoTitle: "E-Learning and Training Voice Over",
       seoDescription:
-        "Clear, engaging voice over for online courses, corporate training, and educational content.",
+        "I provide clear, engaging voice-over for online courses, corporate training, and educational content.",
     },
     {
       id: "custom",
       title: "Custom Voice Projects",
       description:
-        "Commercials, promotional content, podcast narration, and character voices—versatile work for diverse creative needs.",
+        "I also lend my voice to commercials, promotional content, podcasts, and character work.",
       icon: "mic",
       href: "/contact",
       slug: "custom-projects",
       seoTitle: "Custom Voice Over Projects",
       seoDescription:
-        "Warm, versatile voice over for commercials, podcasts, promotional work, and creative projects.",
+        "I bring a warm, versatile voice to commercials, podcasts, promotional work, and creative projects.",
     },
   ],
 };
@@ -852,11 +1000,10 @@ export const structuredData: StructuredDataContent = {
 export const footer: FooterContent = {
   brand: "Cari Fukura",
   tagline:
-    "Audiobook narrator for Christian fiction and inspirational stories — warm, thoughtful narration for published work.",
+    "I narrate fiction and nonfiction, with a special love for Christian fiction and inspirational stories.",
   navHeading: "Explore",
   links: [
     ...navigation.map((item) => ({ label: item.label, href: item.href })),
-    { label: "Studio", href: "/about#studio" },
   ],
   contactHeading: "Get in touch",
   contact: {
@@ -868,7 +1015,7 @@ export const footer: FooterContent = {
       href: "https://www.linkedin.com/in/cari-fukura",
     },
   ],
-  copyright: "© 2026 Cari Fukura. All rights reserved.",
+  copyright: "Copyright 2026 Carilyn Fukura. All rights reserved.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -876,11 +1023,11 @@ export const footer: FooterContent = {
 /* ------------------------------------------------------------------ */
 
 export function getHomepageFeaturedDemo(): SampleItem | undefined {
-  return demoSamples.find((sample) => sample.id === "christian-devotional");
+  return demoSamples.find((sample) => sample.id === homePage.samples.featuredSampleId);
 }
 
 export function getFeaturedAudiobooks(): AudiobookItem[] {
-  return audiobooks.filter((book) => book.featured);
+  return audiobooks.filter((book) => book.featured && book.status === "published");
 }
 
 export function getPortfolioFeaturedAudiobook(): AudiobookItem | undefined {
@@ -890,7 +1037,7 @@ export function getPortfolioFeaturedAudiobook(): AudiobookItem | undefined {
   );
 }
 
-export function getAdditionalPublishedAudiobooks(
+export function getAdditionalAudiobooks(
   featuredId: string,
 ): AudiobookItem[] {
   return audiobooks.filter(
@@ -921,3 +1068,75 @@ export function getAudiobookExternalHref(
 export function isExternalLink(href: string): boolean {
   return href.startsWith("http://") || href.startsWith("https://");
 }
+
+/** Shared UI copy; no page-specific strings live in reusable cards/controls. */
+export const interfaceCopy = {
+ skipToContent: "Skip to main content",
+ home: "home", primaryNavigation: "Primary", mobileNavigation: "Mobile", footerNavigation: "Footer",
+ openMenu: "Menu", closeMenu: "Close", headerCta: { label: "Let’s talk", href: "/contact" },
+ featuredBook: "Featured audiobook", writtenBy: "Written by", narratedBy: "Narrated by",
+ publisher: "Publisher", release: "Release date", runtime: "Estimated length", newTab: " (opens in a new tab)",
+ play: "Play", pause: "Pause", replay: "Replay", seek: "Seek", of: "of",
+ audioError: "This sample could not be played. Please try again.", retry: "Retry",
+};
+export const designAssets = { ctaBackground: "/images/design/cta-background.webp" };
+export const homePage = {
+ samples: {
+  featuredSampleId: "christian-devotional",
+  // Replaces the lorem ipsum heading; editorial wording remains reviewable here.
+  eyebrow: "Hear my work", heading: "Narration samples",
+  description: "Here are a few samples of my narration, from character dialogue to quieter moments and nonfiction.",
+  cta: { label: "Additional samples", href: "/audiobooks#demos" },
+ },
+ about: {
+  eyebrow: "A little about me", heading: "The person behind the microphone",
+  paragraphs: [
+   "I'm an audiobook narrator with a love for good stories and the people in them. When I'm narrating, I pay attention to the little things—how characters speak, the rhythm of a conversation, and the moments that need a little room to breathe.",
+   "Christian fiction is especially close to my heart, but I also narrate nonfiction and take on other voice-over projects, including e-learning and training.",
+  ],
+  image: { src: "/images/design/portrait.webp", alt: "Cari Fukura standing outdoors among trees", width: 1000, height: 800 },
+  links: [{ label: "More about me", href: "/about" }, { label: "Other voice-over services", href: "/contact" }],
+ },
+ cta: { eyebrow: "Let's work together", heading: "Bring your story to life.", description: "Have a book in the works? I'd love to hear about it.", button: { label: "Let’s talk", href: "/contact" } },
+};
+
+export type FaqItem = { id: string; question: string; answer: string | { text: string; href?: string }[]; isDraft?: boolean };
+export const audiobookPage = {
+  hero: {
+    eyebrow: "AUDIOBOOK NARRATION", heading: "Let's talk audiobooks.",
+    paragraphs: [
+      "I narrate fiction and nonfiction, from Christian fiction and fantasy to devotionals and travel guides. I love the variety, and how each book brings something a little different.",
+      "If you're an author or publisher with an audiobook in the works, I'd love to hear about it.",
+    ],
+    primaryCta: { label: "Listen to samples", href: "#demos" },
+    secondaryCta: { label: "Let's talk", href: "/contact" },
+  },
+  publishedLabel: "Audiobooks",
+  samples: { eyebrow: "VOICE WORK", heading: "Voice over services tailored to your project" },
+  process: {
+    eyebrow: "FOR AUTHORS & PUBLISHERS", heading: "How do we get started?",
+    description: "You don't need to have every detail figured out before reaching out. A few basics will help me understand what you're looking for.",
+    steps: [
+      { id: "book", heading: "Tell me about your book", description: "Send me the title, genre, approximate word count, and a short synopsis. If you have a particular tone or performance style in mind, I'd love to know that too." },
+      { id: "details", heading: "We'll talk about the details", description: "I'll review the information and we can discuss the project, your timeline, and whether my voice is a good fit." },
+      { id: "next-steps", heading: "We'll figure out the next steps", description: "If we decide to work together, we'll confirm the scope, schedule, and production expectations before getting started." },
+    ],
+    invitation: "If you're considering me for your audiobook, I'd love to learn a little about it.",
+    button: { label: "Ask about availability", href: "/contact" },
+  },
+  faq: {
+    eyebrow: "GOOD TO KNOW", heading: "A Few Common Questions",
+    image: { src: "/images/design/faq-portrait.webp", alt: "Cari Fukura outdoors among trees", width: 521, height: 686 },
+    items: [
+      { id: "authors", question: "Do you work with independent authors?", answer: "Yes. I welcome inquiries from independent authors as well as publishing teams. Send me a little information about your book, and we can talk about whether my voice is a good fit." },
+      { id: "services", question: "What's included in your audiobook narration services?", answer: "I can handle the entire audiobook production process, from narration through editing, proofing, and mastering, and deliver finished audio ready for distribution.\n\nIf you're already working with a producer or production team, I'm happy to collaborate with them, too. We can figure out the best approach for your project." },
+      { id: "listen", question: "Where can I hear your narration?", answer: [{ text: "You can listen to the " }, { text: "narration samples", href: "#demos" }, { text: " on this page and follow the " }, { text: "published-book links", href: "#published-audiobooks" }, { text: " to explore my audiobook work." }] },
+      { id: "audition", question: "Can I request a custom audition?", answer: "Absolutely! I'm happy to provide a custom audition so you can hear how my voice fits your story. Just let me know when you reach out." },
+      { id: "romance", question: "Do you narrate romance novels?", answer: "Yes! I'm happy to consider closed-door romance, including stories with plenty of chemistry, romantic tension, and affection, but without explicit sexual scenes. I don't narrate explicit sexual content, so if you're unsure whether your book is a good match, feel free to reach out." },
+      { id: "inquiry", question: "What should I include in my inquiry?", answer: "Please share the title, genre, approximate word count, and a short synopsis. If you have a timeline or a particular performance style in mind, include that too." },
+      { id: "timeline", question: "How do we plan the recording schedule?", answer: "We'll discuss your timeline and the scope of the project together, then confirm the schedule and production expectations before recording begins." },
+      { id: "involvement", question: "How involved can I be in the narration process?", answer: "I welcome input during preparation, including character descriptions, voice preferences, and pronunciation notes.\n\nEarly in the project, I'll provide a recording of the first 15 minutes so you can hear the character voices and overall approach. Once that's approved, I'll take the creative lead for the rest of the book.\n\nAfter recording is complete, the rights holder will have an opportunity to review the finished work and provide feedback." },
+    ] satisfies FaqItem[],
+  },
+  cta: { eyebrow: "LET'S WORK TOGETHER", heading: "Have a manuscript in mind?", description: "I'd love to hear what you're working on.", button: { label: "Let’s talk", href: "/contact" } },
+};

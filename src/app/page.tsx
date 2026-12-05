@@ -1,53 +1,24 @@
+import Image from "next/image";
 import { PageShell } from "@/components/layout/PageShell";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
-import { FeaturedAudiobooksSection } from "@/components/sections/FeaturedAudiobooksSection";
+import { Container } from "@/components/layout/Container";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { SamplesSection } from "@/components/sections/SamplesSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
-import {
-  about,
-  contactCta,
-  footer,
-  getFeaturedAudiobooks,
-  getFeaturedSamples,
-  hero,
-  homepageSections,
-  navigation,
-  services,
-  siteMeta,
-} from "@/content/site";
-
+import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
+import { DemoPortfolioCard } from "@/components/demos/DemoPortfolioCard";
+import { HomeFeaturedBook } from "@/components/audiobooks/HomeFeaturedBook";
+import { Button } from "@/components/ui/Button";
+import { siteMeta, navigation, footer, hero, services, homePage, getHomepageFeaturedDemo, getFeaturedAudiobooks } from "@/content/site";
 export default function HomePage() {
-  return (
-    <PageShell
-      brandName={siteMeta.name}
-      navigation={navigation}
-      footer={footer}
-    >
-      <HeroSection content={hero} />
-      <ServicesSection content={services} />
-      <FeaturedAudiobooksSection
-        heading={homepageSections.featuredAudiobooks.heading}
-        description={homepageSections.featuredAudiobooks.description}
-        items={getFeaturedAudiobooks()}
-      />
-      <SamplesSection
-        id="samples"
-        heading={homepageSections.demos.heading}
-        items={getFeaturedSamples()}
-      />
-      <AboutSection
-        content={{
-          ...about,
-          heading: homepageSections.about.heading,
-          paragraphs: homepageSections.about.description
-            ? [homepageSections.about.description]
-            : [about.paragraphs[0]],
-        }}
-        cta={homepageSections.about.cta}
-      />
-      <ContactCtaSection content={contactCta} />
-    </PageShell>
-  );
+ const sample = getHomepageFeaturedDemo();
+ const books = getFeaturedAudiobooks();
+ return <PageShell brandName={siteMeta.name} navigation={navigation} footer={footer}>
+ <HeroSection content={hero} />
+ <section id="samples" className="home-samples" aria-labelledby="samples-heading"><Container>
+ <div className="samples-introduction"><div><p className="eyebrow">{homePage.samples.eyebrow}</p><h2 className="section-title" id="samples-heading">{homePage.samples.heading}</h2><p>{homePage.samples.description}</p><Button href={homePage.samples.cta.href} appearance="outline">{homePage.samples.cta.label}</Button></div>{sample && <DemoPortfolioCard sample={sample} />}</div>
+ <div className="grid gap-8">{books.map(book => <HomeFeaturedBook key={book.id} item={book} />)}</div>
+ </Container></section>
+ <ServicesSection content={services} />
+ <section className="home-about" aria-labelledby="about-heading"><Container className="about-layout"><Image className="about-photo" src={homePage.about.image.src} alt={homePage.about.image.alt} width={homePage.about.image.width} height={homePage.about.image.height} sizes="(max-width: 767px) 80vw, 292px" /><div className="about-copy"><p className="eyebrow">{homePage.about.eyebrow}</p><h2 className="section-title" id="about-heading">{homePage.about.heading}</h2>{homePage.about.paragraphs.map(p => <p key={p}>{p}</p>)}<div className="about-actions">{homePage.about.links.map((link,index) => <Button key={link.href} href={link.href} appearance={index === 0 ? "outline" : "ghost"}>{link.label}</Button>)}</div></div></Container></section>
+ <ContactCtaSection content={homePage.cta} />
+ </PageShell>;
 }

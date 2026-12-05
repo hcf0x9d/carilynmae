@@ -1,76 +1,22 @@
 "use client";
-
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { Container } from "@/components/layout/Container";
-import { Logo } from "@/components/ui/Logo";
-import { NavLink } from "@/components/ui/NavLink";
-import type { NavItem } from "@/content/site";
 import { usePathname } from "next/navigation";
-
-type SiteHeaderProps = {
-  brandName: string;
-  navigation: NavItem[];
-};
-
-/** Static hosts may serve trailing-slash URLs; normalize for comparison. */
-function normalizePathname(pathname: string): string {
-  if (pathname.length > 1 && pathname.endsWith("/")) {
-    return pathname.slice(0, -1);
-  }
-  return pathname;
-}
-
-function HeaderNavList({
-  items,
-  activePath,
-  className,
-}: {
-  items: NavItem[];
-  activePath: string;
-  className?: string;
-}) {
-  return (
-    <ul className={className}>
-      {items.map((item) => (
-        <li key={item.id}>
-          <NavLink
-            href={item.href}
-            variant="header"
-            active={item.href === activePath}
-            className="text-small"
-          >
-            {item.label}
-          </NavLink>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function SiteHeader({ brandName, navigation }: SiteHeaderProps) {
-  const activePath = normalizePathname(usePathname() ?? "/");
-
-  return (
-    <header
-      data-site-header
-      className="sticky top-0 z-50 border-b border-border/70 bg-background-elevated/95 backdrop-blur-sm"
-    >
-      <Container className="flex h-16 items-center justify-center gap-4 sm:h-17 md:justify-between">
-        <Link
-          href="/"
-          aria-label={`${brandName} — home`}
-          className="inline-flex items-center focus-visible:rounded-sm"
-        >
-          <Logo className="h-8 w-auto" />
-        </Link>
-        <nav aria-label="Primary" className="hidden md:block">
-          <HeaderNavList
-            items={navigation}
-            activePath={activePath}
-            className="flex items-center gap-8"
-          />
-        </nav>
-      </Container>
-    </header>
-  );
+import { Container } from "./Container";
+import { Logo } from "@/components/ui/Logo";
+import { Button } from "@/components/ui/Button";
+import { interfaceCopy, type NavItem } from "@/content/site";
+export function SiteHeader({ brandName, navigation }: { brandName: string; navigation: NavItem[] }) {
+ const [open, setOpen] = useState(false);
+ const toggle = useRef<HTMLButtonElement>(null);
+ const path = usePathname()?.replace(/\/$/, "") || "/";
+ const links = <ul className="navigation-list">{navigation.map(item => <li key={item.id}><Link className="nav-link" href={item.href} aria-current={path === item.href || (item.id === "voice-work" && path === "/voice-work") ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}</Link></li>)}</ul>;
+ return <header className="site-header" onKeyDown={event => { if (event.key === "Escape" && open) { setOpen(false); toggle.current?.focus(); } }}>
+  <Container className="header-row">
+   <Link href="/" aria-label={`${brandName} — ${interfaceCopy.home}`}><Logo /></Link>
+   <div className="header-actions"><nav className="desktop-navigation" aria-label={interfaceCopy.primaryNavigation}>{links}</nav><div className="header-cta"><Button href={interfaceCopy.headerCta.href}>{interfaceCopy.headerCta.label}</Button></div>
+   <button ref={toggle} className="site-button menu-toggle" data-appearance="outline" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? interfaceCopy.closeMenu : interfaceCopy.openMenu}</button></div>
+  </Container>
+  {open && <Container><nav id="mobile-navigation" className="mobile-navigation" aria-label={interfaceCopy.mobileNavigation}>{links}</nav></Container>}
+ </header>;
 }
