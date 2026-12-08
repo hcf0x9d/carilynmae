@@ -186,6 +186,8 @@ export type HeroContent = {
 export type AudiobookStatus = "published" | "in-production" | "coming-soon";
 
 export type AudiobookItem = {
+  /** Historical book milestone, shown only on the full featured card. */
+  milestone?: { emphasis: string; text: string; sourceUrl: string; observedOn: string };
   listenerReview?: { quote: string; attribution: string; rating: number };
   tagline?: string;
   subtitle?: string;
@@ -516,6 +518,12 @@ export const audiobooks: AudiobookItem[] = [
   },
   {
     "id": "heir-apparently",
+    "milestone": {
+      "emphasis": "Top 20",
+      "text": "in its first week on Audible's U.S. Contemporary Audiobooks bestseller chart.",
+      "sourceUrl": "https://www.audible.com/charts/best/contemporary-audiobooks/18580623011",
+      "observedOn": "2026-12-06"
+    },
     "listenerReview": {
       "quote": "“The performance is enthralling… The narrator does a great job with voice variations, especially during conversations.”",
       "attribution": "5-star listener review",

@@ -148,7 +148,8 @@
   .author-testimonial-copy figure { padding-left: var(--spacing-16); }
 }
 
-.book-credit-inline { margin-top: var(--spacing-4); font-size: var(--type-body-sm-size); }
+.book-credit-inline { margin-top: var(--spacing-2); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); }
+.featured-book .book-subtitle { font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); }
 .book-credit-inline .book-subtitle { margin: 0; }
 
 .book-review-stars { display: inline-flex; gap: var(--spacing-4); color: var(--foreground-coral); }
@@ -162,3 +163,8 @@
   .featured-book[data-review="true"] .book-metadata { grid-template-columns: 1fr; gap: var(--spacing-16); }
   .featured-book[data-review="true"] .book-metadata > div + div { border-left: 0; padding-left: 0; }
 }
+
+.book-milestone { align-self: stretch; margin-top: var(--spacing-16); padding: var(--spacing-8) var(--spacing-16); border-radius: var(--radius-8); background: var(--background-soft); color: var(--foreground-plum); font-size: var(--type-body-md-size); line-height: var(--type-body-md-leading); }
+.book-milestone strong { font-weight: 600; }
+
+.featured-book .book-milestone + .book-description { margin-top: var(--spacing-16); }

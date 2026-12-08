@@ -12,6 +12,7 @@ export function HomeFeaturedBook({ item }: { item: AudiobookItem }) {
  <span className="sr-only">{interfaceCopy.newTab}</span>
  </a> : item.title}
  </h3>{item.subtitle && <p className="book-subtitle">{item.subtitle}</p>}<p className="book-credit book-credit-inline">{interfaceCopy.writtenBy} {item.author} · {interfaceCopy.narratedBy} {item.narrators ?? siteMeta.name}</p>
+ {item.milestone && <p className="book-milestone"><strong>{item.milestone.emphasis}</strong>{" "}{item.milestone.text}</p>}
  <p className="book-description">{item.summary ?? item.description}</p>
  {item.listenerReview && <figure className="book-listener-review"><blockquote>{item.listenerReview.quote}</blockquote><figcaption><span className="book-review-stars" aria-hidden="true">{Array.from({ length: item.listenerReview.rating }, (_, index) => <svg key={index} viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z" /></svg>)}</span><span>{item.listenerReview.attribution}</span></figcaption></figure>}
  {metadata.length > 0 && <dl className="book-metadata">{metadata.map(field => <div key={field.label}><dt>{field.label}</dt><dd>{field.value}</dd></div>)}</dl>}</div></article>;
