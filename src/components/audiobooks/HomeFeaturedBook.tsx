@@ -6,7 +6,7 @@ export function HomeFeaturedBook({ item }: { item: AudiobookItem }) {
  return <article className="featured-book" data-linked={Boolean(href)} data-review={Boolean(item.listenerReview)} aria-labelledby={`book-${item.id}`}>
  {item.coverImage.src && <div className="book-cover"><Image src={item.coverImage.src} alt={item.coverImage.alt} width={item.coverImage.width} height={item.coverImage.height} sizes="240px" /></div>}
  <div className="book-content"><p className="eyebrow">{interfaceCopy.featuredBook}</p><h3 id={`book-${item.id}`}>
- {href ? <a className="featured-book-link" href={href} target="_blank" rel="noopener noreferrer">
+ {href ? <a className="featured-book-link" href={href} data-book-id={item.id} data-book-title={item.title} target="_blank" rel="noopener noreferrer">
  {item.title}
  <svg className="featured-book-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /></svg>
  <span className="sr-only">{interfaceCopy.newTab}</span>

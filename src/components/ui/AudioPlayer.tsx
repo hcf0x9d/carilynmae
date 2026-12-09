@@ -71,7 +71,7 @@ function Player({title,audioSrc,className}: AudioPlayerProps) {
  }
  const bars = peaks.map((p,index) => <rect key={index} x={index*5} y={20-Math.max(2,p*36)/2} width={3} height={Math.max(2,p*36)} rx={1.5} fill="currentColor" />);
  return <div className={cn("audio-player",className)}>
- <audio ref={audio} src={audioSrc} preload="metadata" onLoadedMetadata={event => {const d=event.currentTarget.duration;if(Number.isFinite(d))setDuration(d);}} onTimeUpdate={event=>setPosition(event.currentTarget.currentTime)} onPlay={()=>{setPlaying(true);document.dispatchEvent(new CustomEvent("cari:audio-play",{detail:audio.current}));}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setError(true);setPlaying(false);}} />
+ <audio data-sample-title={title} ref={audio} src={audioSrc} preload="metadata" onLoadedMetadata={event => {const d=event.currentTarget.duration;if(Number.isFinite(d))setDuration(d);}} onTimeUpdate={event=>setPosition(event.currentTarget.currentTime)} onPlay={()=>{setPlaying(true);document.dispatchEvent(new CustomEvent("cari:audio-play",{detail:audio.current}));}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setError(true);setPlaying(false);}} />
  <div className="audio-controls">
  <button type="button" className="audio-toggle" onClick={()=>void toggle()} aria-label={`${error ? interfaceCopy.retry : playing ? interfaceCopy.pause : progress===1 ? interfaceCopy.replay : interfaceCopy.play} ${title}`}>
  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">{playing ? <path fill="currentColor" d="M4 3h3v10H4zm5 0h3v10H9z" /> : <path fill="currentColor" d="m5 3 8 5-8 5z" />}</svg>
