@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import localFont from "next/font/local";
 import { interfaceCopy, siteMeta } from "@/content/site";
 import "./globals.css";
@@ -62,6 +63,7 @@ export default function RootLayout({
         {interfaceCopy.skipToContent}
       </a>
         {children}
+        <GoogleAnalytics />
       </body>
     </html>
   );

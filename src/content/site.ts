@@ -1161,3 +1161,9 @@ export const audiobookPage = {
   },
   cta: { eyebrow: "LET'S WORK TOGETHER", heading: "Have a manuscript in mind?", description: "I'd love to hear what you're working on.", button: { label: "Let’s talk", href: "/contact" } },
 };
+
+/** Public GA4 configuration; only the production domains collect analytics. */
+export const analytics = {
+  measurementId: "G-REKCKRSQGG",
+  hostnames: ["carifukura.com", "www.carifukura.com"],
+};
