@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { AuthorTestimonial } from "@/components/ui/AuthorTestimonial";
 import { HomeFeaturedBook } from "@/components/audiobooks/HomeFeaturedBook";
 import { CompactAudiobook } from "@/components/audiobooks/CompactAudiobook";
 import { DemoPortfolioCard } from "@/components/demos/DemoPortfolioCard";
@@ -51,6 +52,7 @@ export default function AudiobooksPage() {
         <Container>
           <div className="audiobooks-section-intro"><p className="eyebrow">{content.process.eyebrow}</p><h2 id="process-heading" className="section-title">{content.process.heading}</h2><p>{content.process.description}</p></div>
           <ol className="audiobooks-process-grid">{content.process.steps.map((step, index) => <li key={step.id}><span className="process-number" aria-hidden="true">{index + 1}</span><h3>{step.heading}</h3><p>{step.description}</p></li>)}</ol>
+          <AuthorTestimonial content={content.process.testimonial} className="audiobooks-process-testimonial" />
           <div className="audiobooks-process-action"><p>{content.process.invitation}</p><Button href={content.process.button.href}>{content.process.button.label}</Button></div>
         </Container>
       </section>

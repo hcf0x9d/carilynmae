@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AuthorTestimonial } from "@/components/ui/AuthorTestimonial";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/layout/Container";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -21,7 +22,7 @@ export default function HomePage() {
  <section className="home-author-testimonial" aria-labelledby="author-testimonial-heading"><Container>
  <div className="author-testimonial-copy">
  <h2 className="eyebrow" id="author-testimonial-heading">{homePage.authorTestimonial.eyebrow}</h2>
- <figure><blockquote>{homePage.authorTestimonial.quote}</blockquote><figcaption><span className="author-testimonial-name">{homePage.authorTestimonial.name}</span><span>{homePage.authorTestimonial.role} <cite>{homePage.authorTestimonial.bookTitle}</cite></span></figcaption></figure>
+ <AuthorTestimonial content={homePage.authorTestimonial} />
  </div></Container></section>
  <section className="home-about" aria-labelledby="about-heading"><Container className="about-layout"><Image className="about-photo" src={homePage.about.image.src} alt={homePage.about.image.alt} width={homePage.about.image.width} height={homePage.about.image.height} sizes="(max-width: 767px) 80vw, 292px" /><div className="about-copy"><p className="eyebrow">{homePage.about.eyebrow}</p><h2 className="section-title" id="about-heading">{homePage.about.heading}</h2>{homePage.about.paragraphs.map(p => <p key={p}>{p}</p>)}<div className="about-actions">{homePage.about.links.map((link,index) => <Button key={link.href} href={link.href} appearance={index === 0 ? "outline" : "ghost"}>{link.label}</Button>)}</div></div></Container></section>
  <ContactCtaSection content={homePage.cta} />

@@ -137,15 +137,16 @@
 
 .home-author-testimonial { padding-block: var(--section-y); color: var(--foreground-plum); }
 .author-testimonial-copy { max-width: var(--testimonial-copy-max); margin-inline: auto; }
-.author-testimonial-copy figure { margin-top: var(--spacing-24); padding-left: var(--spacing-24); border-left: var(--border-width) solid var(--foreground-coral); }
-.author-testimonial-copy blockquote { font-family: var(--font-fraunces), Georgia, serif; font-size: var(--type-heading-md-size); line-height: var(--type-body-lg-leading); }
-.author-testimonial-copy figcaption { display: grid; gap: var(--spacing-4); margin-top: var(--spacing-20); font-size: var(--type-body-sm-size); color: var(--foreground-secondary); }
+.author-testimonial-copy .author-testimonial { margin-top: var(--spacing-24); }
+.author-testimonial { max-width: var(--testimonial-copy-max); margin-inline: auto; padding-left: var(--spacing-24); border-left: var(--border-width) solid var(--foreground-coral); color: var(--foreground-plum); }
+.author-testimonial blockquote { font-family: var(--font-fraunces), Georgia, serif; font-size: var(--type-heading-md-size); line-height: var(--type-body-lg-leading); }
+.author-testimonial figcaption { display: grid; gap: var(--spacing-4); margin-top: var(--spacing-20); font-size: var(--type-body-sm-size); color: var(--foreground-secondary); }
 .author-testimonial-name { font-weight: 600; color: var(--foreground-plum); }
 .book-listener-review { border-left: var(--spacing-4) solid var(--colors-coral-190); padding-left: var(--spacing-16); margin-bottom: var(--spacing-24); }
 .book-listener-review blockquote { font-style: italic; font-family: var(--font-fraunces), Georgia, serif; font-size: var(--type-body-lg-size); line-height: var(--type-heading-md-leading); color: var(--foreground-plum); }
 .book-listener-review figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-8) var(--spacing-16); margin-top: var(--spacing-12); color: var(--foreground-plum); font-size: var(--type-body-xs-size); line-height: var(--type-body-xs-leading); }
 @media (max-width: 767px) {
-  .author-testimonial-copy figure { padding-left: var(--spacing-16); }
+  .author-testimonial { padding-left: var(--spacing-16); }
 }
 
 .book-credit-inline { margin-top: var(--spacing-2); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); }
@@ -168,3 +169,6 @@
 .book-milestone strong { font-weight: 600; }
 
 .featured-book .book-milestone + .book-description { margin-top: var(--spacing-16); }
+
+.author-testimonial[data-compact="true"] figcaption { margin-top: var(--spacing-12); }
+@media (max-width: 767px) { .author-testimonial[data-compact="true"] blockquote { font-size: var(--type-heading-sm-size); } }

@@ -9,6 +9,11 @@
  *   shared by the homepage and full pages; the homepage selects subsets.
  */
 
+export type AuthorTestimonialContent = { quote: string } & (
+  | { attribution: string }
+  | { name: string; role: string; bookTitle: string }
+);
+
 export type SEO = {
   title: string;
   description: string;
@@ -1142,6 +1147,10 @@ export const audiobookPage = {
       { id: "details", heading: "We'll talk about the details", description: "I'll review the information and we can discuss the project, your timeline, and whether my voice is a good fit." },
       { id: "next-steps", heading: "We'll figure out the next steps", description: "If we decide to work together, we'll confirm the scope, schedule, and production expectations before getting started." },
     ],
+    testimonial: {
+      quote: "“She took time to understand my novel's characters and then gave them each a unique voice that enhanced their personalities.”",
+      attribution: "Anne Clare, Author",
+    },
     invitation: "If you're considering me for your audiobook, I'd love to learn a little about it.",
     button: { label: "Ask about availability", href: "/contact" },
   },
