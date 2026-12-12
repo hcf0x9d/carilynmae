@@ -505,7 +505,7 @@ export const audiobooks: AudiobookItem[] = [
     "publishedDate": "Nov 1, 2021",
     "runtime": "10h 22m",
     "description": "Historical fiction demands more than reading the words on the page. It calls for distinct character voices, emotional restraint, and the ability to convey both the intimacy of personal struggle and the weight of a larger historical moment. In Where Shall I Flee?, I bring those elements together through nuanced character work and emotionally grounded storytelling, balancing the courage, fear, faith, and uncertainty of wartime life.",
-    "status": "coming-soon",
+    "status": "published",
     "featured": false,
     "coverImage": {
       "src": "/images/audiobooks/where-shall-i-flee-book.jpg",
@@ -514,7 +514,7 @@ export const audiobooks: AudiobookItem[] = [
       "height": 500,
       "sourceUrl": "https://www.amazon.com/dp/B09HMLGC4X"
     },
-    "links": []
+    "links": [{ "label": "Listen to the audiobook", "href": "https://www.audible.com/pd/B0HVSTNDP9" }]
   },
   {
     "id": "heir-apparently",
