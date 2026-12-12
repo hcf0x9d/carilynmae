@@ -1,10 +1,13 @@
 import Script from "next/script";
+import { ScrollDepthAnalytics } from "./ScrollDepthAnalytics";
 import { analytics } from "@/content/site";
 
 export function GoogleAnalytics() {
   if (process.env.NODE_ENV !== "production") return null;
 
   return (
+    <>
+    <ScrollDepthAnalytics />
     <Script id="google-analytics" strategy="afterInteractive">
       {`
         if (${JSON.stringify(analytics.hostnames)}.includes(window.location.hostname)) {
@@ -58,5 +61,6 @@ export function GoogleAnalytics() {
         }
       `}
     </Script>
+    </>
   );
 }
