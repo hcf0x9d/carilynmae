@@ -41,7 +41,7 @@ export type SiteMeta = {
  */
 
 /** Real site destinations. App Router remains the source of truth for routes. */
-export type SiteRoute = "/" | "/audiobooks" | "/voice-work" | "/about" | "/contact";
+export type SiteRoute = "/" | "/audiobooks/" | "/voice-work/" | "/about/" | "/contact/";
 
 export type PageDefinition = {
   id: "home" | "voice-work" | "about" | "contact";
@@ -64,7 +64,7 @@ export const pages: PageDefinition[] = [
   },
   {
     id: "voice-work",
-    path: "/audiobooks",
+    path: "/audiobooks/",
     navLabel: "Audiobooks",
     title: "Audiobook Narration & Voice Samples | Cari Fukura",
     description:
@@ -73,7 +73,7 @@ export const pages: PageDefinition[] = [
   },
   {
     id: "about",
-    path: "/about",
+    path: "/about/",
     navLabel: "About",
     title: "About Cari Fukura | Audiobook Narrator & Voice Artist",
     description:
@@ -82,7 +82,7 @@ export const pages: PageDefinition[] = [
   },
   {
     id: "contact",
-    path: "/contact",
+    path: "/contact/",
     navLabel: "Contact",
     title: "Contact Cari Fukura",
     description:
@@ -145,7 +145,7 @@ export const homepageSections: HomepageSectionsContent = {
     description: "Explore my published narration in Christian and inspirational fiction.",
     cta: {
       label: "View all audiobooks",
-      href: "/audiobooks",
+      href: "/audiobooks/",
     },
   },
   demos: {
@@ -153,7 +153,7 @@ export const homepageSections: HomepageSectionsContent = {
     description: undefined,
     cta: {
       label: "Listen to all demos",
-      href: "/audiobooks",
+      href: "/audiobooks/",
     },
   },
   about: {
@@ -162,7 +162,7 @@ export const homepageSections: HomepageSectionsContent = {
       "I'm an audiobook narrator with formal training and a deep love for Christian fiction and inspirational storytelling.",
     cta: {
       label: "Get in touch",
-      href: "/contact",
+      href: "/contact/",
     },
   },
 };
@@ -435,7 +435,7 @@ export type SocialLink = {
 
 export type FooterLink = {
   label: string;
-  /** Route or deep link (e.g. `/about#studio`). */
+  /** Route or deep link (e.g. `/about/#studio`). */
   href: string;
 };
 
@@ -488,7 +488,7 @@ export const hero: HeroContent = {
   subheading:
     "Hi, I'm Cari! I narrate fiction and nonfiction, with a special love for Christian fiction and inspirational stories.",
   primaryCta: { label: "Listen to samples", href: "#samples" },
-  secondaryCta: { label: "Let's talk", href: "/contact" },
+  secondaryCta: { label: "Let's talk", href: "/contact/" },
 
   image: {
     src: "/images/design/hero.webp",
@@ -814,7 +814,7 @@ export const voiceWorkPage: VoiceWorkPageContent = {
     heading: "Have a story that needs a voice?",
     description:
       "Whether you’re preparing a first audiobook or expanding an existing list, I welcome conversations with authors and publishers about upcoming narration projects.",
-    button: { label: "Get in touch", href: "/contact" },
+    button: { label: "Get in touch", href: "/contact/" },
   },
 };
 
@@ -828,7 +828,7 @@ export const customAuditionCta: AuditionCtaContent = {
   heading: "Need something specific?",
   description:
     "If you’re considering me for a project and would like to hear a particular tone, character style, or passage, I’m happy to provide a short custom audition.",
-  button: { label: "Request a custom audition", href: "/contact" },
+  button: { label: "Request a custom audition", href: "/contact/" },
 };
 export const about: AboutContent = {
   eyebrow: "A LITTLE ABOUT ME",
@@ -881,7 +881,7 @@ export const aboutPage: AboutPageContent = {
     eyebrow: "LET'S WORK TOGETHER",
     heading: "I'd Love to Hear About Your Book",
     description: "If you're working on an audiobook and think my voice might be a good fit, let's talk.",
-    button: { label: "Get in Touch", href: "/contact" },
+    button: { label: "Get in Touch", href: "/contact/" },
   },
 };
 
@@ -956,7 +956,7 @@ export const contactCta: ContactCtaContent = {
   heading: "Have a project in mind?",
   description:
     "I’d love to hear about your project and explore how my narration can help bring your story to life.",
-  button: { label: "Get in touch", href: "/contact" },
+  button: { label: "Get in touch", href: "/contact/" },
 };
 
 /**
@@ -972,7 +972,7 @@ export const services: ServicesContent = {
       description:
         "I narrate fiction and nonfiction, bringing characters and stories to life with emotional depth and authenticity.",
       icon: "book",
-      href: "/audiobooks",
+      href: "/audiobooks/",
       slug: "audiobook-narration",
       seoTitle: "Audiobook Narrator",
       seoDescription:
@@ -984,7 +984,7 @@ export const services: ServicesContent = {
       description:
         "I bring clear, engaging narration to corporate training, online courses, and educational materials to help keep learners focused.",
       icon: "camera",
-      href: "/contact",
+      href: "/contact/",
       slug: "e-learning",
       seoTitle: "E-Learning and Training Voice Over",
       seoDescription:
@@ -996,7 +996,7 @@ export const services: ServicesContent = {
       description:
         "I also lend my voice to commercials, promotional content, podcasts, and character work.",
       icon: "mic",
-      href: "/contact",
+      href: "/contact/",
       slug: "custom-projects",
       seoTitle: "Custom Voice Over Projects",
       seoDescription:
@@ -1092,7 +1092,7 @@ export function isExternalLink(href: string): boolean {
 export const interfaceCopy = {
  skipToContent: "Skip to main content",
  home: "home", primaryNavigation: "Primary", mobileNavigation: "Mobile", footerNavigation: "Footer",
- openMenu: "Menu", closeMenu: "Close", headerCta: { label: "Let’s talk", href: "/contact" },
+ openMenu: "Menu", closeMenu: "Close", headerCta: { label: "Let’s talk", href: "/contact/" },
  featuredBook: "Featured audiobook", writtenBy: "Written by", narratedBy: "Narrated by",
  publisher: "Publisher", release: "Release date", runtime: "Estimated length", newTab: " (opens in a new tab)",
  play: "Play", pause: "Pause", replay: "Replay", seek: "Seek", of: "of",
@@ -1112,7 +1112,7 @@ export const homePage = {
   // Replaces the lorem ipsum heading; editorial wording remains reviewable here.
   eyebrow: "Hear my work", heading: "Narration samples",
   description: "Here are a few samples of my narration, from character dialogue to quieter moments and nonfiction.",
-  cta: { label: "Additional samples", href: "/audiobooks#demos" },
+  cta: { label: "Additional samples", href: "/audiobooks/#demos" },
  },
  about: {
   eyebrow: "A little about me", heading: "The person behind the microphone",
@@ -1121,9 +1121,9 @@ export const homePage = {
    "Christian fiction is especially close to my heart, but I also narrate nonfiction and take on other voice-over projects, including e-learning and training.",
   ],
   image: { src: "/images/design/portrait.webp", alt: "Cari Fukura standing outdoors among trees", width: 1000, height: 800 },
-  links: [{ label: "More about me", href: "/about" }, { label: "Other voice-over services", href: "/contact" }],
+  links: [{ label: "More about me", href: "/about/" }, { label: "Other voice-over services", href: "/contact/" }],
  },
- cta: { eyebrow: "Let's work together", heading: "Bring your story to life.", description: "Have a book in the works? I'd love to hear about it.", button: { label: "Let’s talk", href: "/contact" } },
+ cta: { eyebrow: "Let's work together", heading: "Bring your story to life.", description: "Have a book in the works? I'd love to hear about it.", button: { label: "Let’s talk", href: "/contact/" } },
 };
 
 export type FaqItem = { id: string; question: string; answer: string | { text: string; href?: string }[]; isDraft?: boolean };
@@ -1135,7 +1135,7 @@ export const audiobookPage = {
       "If you're an author or publisher with an audiobook in the works, I'd love to hear about it.",
     ],
     primaryCta: { label: "Listen to samples", href: "#demos" },
-    secondaryCta: { label: "Let's talk", href: "/contact" },
+    secondaryCta: { label: "Let's talk", href: "/contact/" },
   },
   publishedLabel: "Audiobooks",
   samples: { eyebrow: "VOICE WORK", heading: "Voice over services tailored to your project" },
@@ -1152,7 +1152,7 @@ export const audiobookPage = {
       attribution: "Anne Clare, Author",
     },
     invitation: "If you're considering me for your audiobook, I'd love to learn a little about it.",
-    button: { label: "Ask about availability", href: "/contact" },
+    button: { label: "Ask about availability", href: "/contact/" },
   },
   faq: {
     eyebrow: "GOOD TO KNOW", heading: "A Few Common Questions",
@@ -1168,7 +1168,7 @@ export const audiobookPage = {
       { id: "involvement", question: "How involved can I be in the narration process?", answer: "I welcome input during preparation, including character descriptions, voice preferences, and pronunciation notes.\n\nEarly in the project, I'll provide a recording of the first 15 minutes so you can hear the character voices and overall approach. Once that's approved, I'll take the creative lead for the rest of the book.\n\nAfter recording is complete, the rights holder will have an opportunity to review the finished work and provide feedback." },
     ] satisfies FaqItem[],
   },
-  cta: { eyebrow: "LET'S WORK TOGETHER", heading: "Have a manuscript in mind?", description: "I'd love to hear what you're working on.", button: { label: "Let’s talk", href: "/contact" } },
+  cta: { eyebrow: "LET'S WORK TOGETHER", heading: "Have a manuscript in mind?", description: "I'd love to hear what you're working on.", button: { label: "Let’s talk", href: "/contact/" } },
 };
 
 /** Public GA4 configuration; only the production domains collect analytics. */

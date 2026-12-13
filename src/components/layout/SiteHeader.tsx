@@ -9,8 +9,8 @@ import { interfaceCopy, type NavItem } from "@/content/site";
 export function SiteHeader({ brandName, navigation }: { brandName: string; navigation: NavItem[] }) {
  const [open, setOpen] = useState(false);
  const toggle = useRef<HTMLButtonElement>(null);
- const path = usePathname()?.replace(/\/$/, "") || "/";
- const links = <ul className="navigation-list">{navigation.map(item => <li key={item.id}><Link className="nav-link" href={item.href} aria-current={path === item.href || (item.id === "voice-work" && path === "/voice-work") ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}</Link></li>)}</ul>;
+ const path = usePathname().replace(/\/?$/, "/");
+ const links = <ul className="navigation-list">{navigation.map(item => <li key={item.id}><Link className="nav-link" href={item.href} aria-current={path === item.href ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}</Link></li>)}</ul>;
  return <header className="site-header" onKeyDown={event => { if (event.key === "Escape" && open) { setOpen(false); toggle.current?.focus(); } }}>
   <Container className="header-row">
    <Link href="/" aria-label={`${brandName} — ${interfaceCopy.home}`}><Logo /></Link>
