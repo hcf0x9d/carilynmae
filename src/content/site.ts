@@ -188,7 +188,7 @@ export type HeroContent = {
   };
 };
 
-export type AudiobookStatus = "published" | "in-production" | "coming-soon";
+export type AudiobookStatus = "published" | "preorder" | "in-production" | "coming-soon";
 
 export type AudiobookItem = {
   /** Historical book milestone, shown only on the full featured card. */
@@ -570,7 +570,7 @@ export const audiobooks: AudiobookItem[] = [
     "publishedDate": "December 31, 2026",
     "runtime": "8h 01m",
     "description": "Returning characters require consistency, familiarity, and room for development. In this second Crimson Code installment, I continue the established character voices while allowing the relationships and personalities to evolve. This performance highlights my ability to sustain character continuity across a series while delivering humor, lively dialogue, and an engaging ensemble performance.",
-    "status": "coming-soon",
+    "status": "preorder",
     "featured": false,
     "coverImage": {
       "src": "/images/audiobooks/bad-heir-day-book.jpg",
@@ -581,7 +581,7 @@ export const audiobooks: AudiobookItem[] = [
     },
     "links": [
       {
-        "label": "Listen to the audiobook",
+        "label": "Preorder the audiobook",
         "href": "https://www.audible.com/pd/B0HRMTJ9P4"
       }
     ]
@@ -1060,7 +1060,7 @@ export function getAdditionalAudiobooks(
   featuredId: string,
 ): AudiobookItem[] {
   return audiobooks.filter(
-    (book) => book.id !== featuredId && book.status === "published",
+    (book) => book.id !== featuredId && (book.status === "published" || book.status === "preorder"),
   );
 }
 
