@@ -40,7 +40,10 @@ export default function ContactPage() {
                 {contactPage.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
               <div className="contact-actions">
+                {/* Emit Cloudflare's email opt-out comments in the static HTML so mailto works without JS. */}
+                <span hidden dangerouslySetInnerHTML={{ __html: "<!--email_off-->" }} />
                 <Button href={`mailto:${contactPage.email}`}>{contactPage.emailCtaLabel}</Button>
+                <span hidden dangerouslySetInnerHTML={{ __html: "<!--/email_off-->" }} />
                 <div className="contact-profiles">
                 {contactPage.profiles.map((profile) => (
                   <a key={profile.icon} className="contact-profile" href={profile.href} aria-label={profile.label} title={profile.label}>
