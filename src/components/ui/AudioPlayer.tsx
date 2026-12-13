@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
+import waveforms from "@/content/waveforms.json";
 import { cn } from "@/lib/cn";
 import { interfaceCopy } from "@/content/site";
 
 export type AudioPlayerProps = { title: string; audioSrc: string; className?: string };
 type Analysis = { peaks: number[]; duration: number };
+const recordings: Record<string, Analysis | undefined> = waveforms;
 const analyses = new Map<string, Promise<Analysis>>();
-// Decode each recording once. These bars describe the actual audio, never a mock waveform.
+// Fall back to live analysis for new samples without generated data.
 function analyze(src: string): Promise<Analysis> {
  const existing = analyses.get(src);
  if (existing) return existing;
@@ -43,20 +45,21 @@ export function AudioPlayer(props: AudioPlayerProps) {
 }
 function Player({title,audioSrc,className}: AudioPlayerProps) {
  const audio = useRef<HTMLAudioElement>(null);
- const [duration,setDuration] = useState(0);
+ const recording = recordings[audioSrc];
+ const [duration,setDuration] = useState(recording?.duration ?? 0);
  const [position,setPosition] = useState(0);
  const [playing,setPlaying] = useState(false);
  const [error,setError] = useState(false);
- const [peaks,setPeaks] = useState<number[]>([]);
+ const [peaks,setPeaks] = useState<number[]>(recording?.peaks ?? []);
  const clipId = useId().replace(/:/g, "");
  const progress = duration ? Math.min(position/duration,1) : 0;
  useEffect(() => {
   let cancelled = false;
-  void analyze(audioSrc).then(data => { if (!cancelled) {setPeaks(data.peaks);setDuration(data.duration);} }).catch(() => { /* Native audio remains usable if waveform decoding fails. */ });
+  if (!recording) void analyze(audioSrc).then(data => { if (!cancelled) {setPeaks(data.peaks);setDuration(data.duration);} }).catch(() => { /* Native audio remains usable if waveform decoding fails. */ });
   const stopOther = (event: Event) => { if ((event as CustomEvent).detail !== audio.current) audio.current?.pause(); };
   document.addEventListener("cari:audio-play",stopOther);
   return () => { cancelled=true; document.removeEventListener("cari:audio-play",stopOther); };
- },[audioSrc]);
+ },[audioSrc,recording]);
  async function toggle() {
   const element=audio.current;
   if (!element) return;
@@ -71,7 +74,7 @@ function Player({title,audioSrc,className}: AudioPlayerProps) {
  }
  const bars = peaks.map((p,index) => <rect key={index} x={index*5} y={20-Math.max(2,p*36)/2} width={3} height={Math.max(2,p*36)} rx={1.5} fill="currentColor" />);
  return <div className={cn("audio-player",className)}>
- <audio data-sample-title={title} ref={audio} src={audioSrc} preload="metadata" onLoadedMetadata={event => {const d=event.currentTarget.duration;if(Number.isFinite(d))setDuration(d);}} onTimeUpdate={event=>setPosition(event.currentTarget.currentTime)} onPlay={()=>{setPlaying(true);document.dispatchEvent(new CustomEvent("cari:audio-play",{detail:audio.current}));}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setError(true);setPlaying(false);}} />
+ <audio data-sample-title={title} ref={audio} src={audioSrc} preload="none" onLoadedMetadata={event => {const d=event.currentTarget.duration;if(Number.isFinite(d))setDuration(d);}} onTimeUpdate={event=>setPosition(event.currentTarget.currentTime)} onPlay={()=>{setPlaying(true);document.dispatchEvent(new CustomEvent("cari:audio-play",{detail:audio.current}));}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setError(true);setPlaying(false);}} />
  <div className="audio-controls">
  <button type="button" className="audio-toggle" onClick={()=>void toggle()} aria-label={`${error ? interfaceCopy.retry : playing ? interfaceCopy.pause : progress===1 ? interfaceCopy.replay : interfaceCopy.play} ${title}`}>
  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">{playing ? <path fill="currentColor" d="M4 3h3v10H4zm5 0h3v10H9z" /> : <path fill="currentColor" d="m5 3 8 5-8 5z" />}</svg>

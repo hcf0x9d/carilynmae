@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import localFont from "next/font/local";
-import { interfaceCopy, siteMeta } from "@/content/site";
+import { siteMeta } from "@/content/site";
 import "./globals.css";
 import "../styles/tokens.css";
 import "../styles/home.css";
 
 const dmSans = localFont({
-  src: "../fonts/DMSans.ttf",
+  src: "../fonts/DMSans.woff2",
   variable: "--font-dm-sans",
   display: "swap",
   weight: "100 900",
 });
 
 const fraunces = localFont({
-  src: "../fonts/Fraunces.ttf",
+  src: "../fonts/Fraunces.woff2",
   variable: "--font-fraunces",
   display: "swap",
   weight: "100 900",
@@ -56,12 +56,6 @@ export default function RootLayout({
       className={`${dmSans.variable} ${fraunces.variable} h-full`}
     >
       <body className="min-h-full flex flex-col antialiased">
-      <a
-        href="#main"
-        className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-md focus-visible:bg-background-elevated focus-visible:px-4 focus-visible:py-2 focus-visible:text-small focus-visible:shadow-lg"
-      >
-        {interfaceCopy.skipToContent}
-      </a>
         {children}
         <GoogleAnalytics />
       </body>
