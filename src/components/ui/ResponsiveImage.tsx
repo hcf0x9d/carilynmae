@@ -15,11 +15,17 @@ export function ResponsiveImage({ image, sizes, className, priority }: Props) {
   ].join(", ");
 
   return (
-    <picture className="contents">
-      {srcSet && <source hidden type="image/avif" sizes={sizes} srcSet={srcSet} />}
-      <img src={src} alt={alt} width={width} height={height} className={className}
-        decoding="async" loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : undefined} />
-    </picture>
+    <>
+      {priority && srcSet && (
+        <link rel="preload" as="image" type="image/avif" imageSrcSet={srcSet}
+          imageSizes={sizes} fetchPriority="high" />
+      )}
+      <picture className="contents">
+        {srcSet && <source hidden type="image/avif" sizes={sizes} srcSet={srcSet} />}
+        <img src={src} alt={alt} width={width} height={height} className={className}
+          decoding="async" loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined} />
+      </picture>
+    </>
   );
 }

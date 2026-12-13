@@ -14,7 +14,7 @@ export function HeroSection({ content }: { content: HeroContent }) {
           <p>{content.subheading}</p>
           <div className="hero-actions">
             <Button href={content.primaryCta.href}>
-              <Image src="/images/design/headphones.svg" alt="" width={16} height={16} />
+              <Image src="/images/design/headphones.svg" alt="" loading="eager" width={16} height={16} />
               {content.primaryCta.label}
             </Button>
             <Button href={content.secondaryCta.href} appearance="outline" tone="light">{content.secondaryCta.label}</Button>

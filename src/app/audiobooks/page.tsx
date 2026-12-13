@@ -1,5 +1,5 @@
 import { StructuredData } from "@/components/StructuredData";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 import Image from "next/image";
 import { AuthorTestimonial } from "@/components/ui/AuthorTestimonial";
 import { HomeFeaturedBook } from "@/components/audiobooks/HomeFeaturedBook";
@@ -14,11 +14,7 @@ import { audiobookPage as content, footer, getAdditionalAudiobooks, getPageDefin
 import "@/styles/audiobooks.css";
 
 const page = getPageDefinition("voice-work");
-export const metadata: Metadata = {
-  title: { absolute: page.title }, description: page.description,
-  alternates: { canonical: page.path },
-  openGraph: { title: page.title, description: page.description, url: page.path },
-};
+export const metadata = pageMetadata(page);
 
 export default function AudiobooksPage() {
   const featured = getPortfolioFeaturedAudiobook();

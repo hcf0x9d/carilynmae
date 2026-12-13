@@ -1,5 +1,5 @@
 import { StructuredData } from "@/components/StructuredData";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { PageShell } from "@/components/layout/PageShell";
@@ -10,18 +10,7 @@ import "@/styles/about.css";
 
 const page = getPageDefinition("about");
 
-export const metadata: Metadata = {
-  title: { absolute: page.title },
-  description: page.description,
-  alternates: {
-    canonical: page.path,
-  },
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: page.path,
-  },
-};
+export const metadata = pageMetadata(page);
 
 export default function AboutPage() {
   return (

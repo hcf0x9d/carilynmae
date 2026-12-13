@@ -32,17 +32,6 @@ export const metadata: Metadata = {
   },
   description: siteMeta.defaultSeo.description,
   metadataBase: new URL(siteMeta.url),
-  alternates: {
-    canonical: siteMeta.defaultSeo.canonicalPath,
-  },
-  openGraph: {
-    title: siteMeta.defaultSeo.title,
-    description: siteMeta.defaultSeo.description,
-    url: "/",
-    siteName: siteMeta.siteName,
-    locale: "en_US",
-    type: "website",
-  },
 };
 
 export default function RootLayout({

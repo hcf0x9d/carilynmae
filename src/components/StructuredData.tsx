@@ -8,6 +8,7 @@ const pageTypes = {
   "voice-work": "CollectionPage",
   about: "AboutPage",
   contact: "ContactPage",
+  privacy: "WebPage",
 } as const;
 
 type Props = { page: PageDefinition; books?: AudiobookItem[] };
@@ -24,7 +25,7 @@ export function StructuredData({ page, books = [] }: Props) {
     "@id": root + "#audiobook-" + book.id,
     name: book.title,
     alternativeHeadline: book.subtitle,
-    author: { "@type": "Person", name: book.author },
+    author: { "@type": "Person", "@id": root + "#author-" + book.authorId, name: book.author },
     readBy: book.narrators.map(name =>
       name === siteMeta.name ? person : { "@type": "Person", name }
     ),
@@ -49,13 +50,13 @@ export function StructuredData({ page, books = [] }: Props) {
         name: page.title,
         description: page.description,
         isPartOf: website,
-        about: person,
+        about: page.id === "privacy" ? website : person,
         mainEntity: page.id === "voice-work" && entries.length ? {
           "@type": "ItemList",
           itemListElement: entries.map((item, index) => ({
             "@type": "ListItem", position: index + 1, item,
           })),
-        } : person,
+        } : page.id === "privacy" ? undefined : person,
         mentions: page.id === "home" && entries.length ? entries : undefined,
       },
     ],

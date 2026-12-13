@@ -18,7 +18,7 @@ export type SEO = {
   title: string;
   description: string;
   canonicalPath?: string;
-  ogImage?: string;
+  ogImage: string;
 };
 
 export type SiteMeta = {
@@ -41,10 +41,10 @@ export type SiteMeta = {
  */
 
 /** Real site destinations. App Router remains the source of truth for routes. */
-export type SiteRoute = "/" | "/audiobooks/" | "/voice-work/" | "/about/" | "/contact/";
+export type SiteRoute = "/" | "/audiobooks/" | "/voice-work/" | "/about/" | "/contact/" | "/privacy/";
 
 export type PageDefinition = {
-  id: "home" | "voice-work" | "about" | "contact";
+  id: "home" | "voice-work" | "about" | "contact" | "privacy";
   path: SiteRoute;
   navLabel: string;
   title: string;
@@ -88,6 +88,14 @@ export const pages: PageDefinition[] = [
     description:
       "Have an audiobook in the works? I'd love to hear about your book and talk about whether my voice is a good fit.",
     showInNavigation: true,
+  },
+  {
+    id: "privacy",
+    path: "/privacy/",
+    navLabel: "Privacy",
+    title: "Privacy Policy | Cari Fukura",
+    description: "How my website uses analytics and cookies, what happens when you email me, and how to contact me about privacy.",
+    showInNavigation: false,
   },
 ];
 export function getPageDefinition(id: PageDefinition["id"]): PageDefinition {
@@ -200,6 +208,7 @@ export type AudiobookItem = {
   id: string;
   title: string;
   author: string;
+  authorId: string;
   /** Editorial status, changed explicitly when the audiobook is released. */
   status: AudiobookStatus;
   /** Layout-preview entry; replace with confirmed book details before launch. */
@@ -506,6 +515,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "Where Shall I Flee?",
     "subtitle": "",
     "author": "Anne Clare",
+    "authorId": "anne-clare",
     "narrators": [siteMeta.name],
     "publisher": "Self-Published",
     "publishedDate": "Nov 1, 2021",
@@ -540,6 +550,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "Heir, Apparently",
     "subtitle": "The Crimson Code, Book 1",
     "author": "Kristen Painter",
+    "authorId": "kristen-painter",
     "narrators": [siteMeta.name],
     "publisher": "Sugar Skull Books LLC",
     "publishedDate": "November 30, 2026",
@@ -568,6 +579,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "Bad Heir Day",
     "subtitle": "The Crimson Code, Book 2",
     "author": "Kristen Painter",
+    "authorId": "kristen-painter",
     "narrators": [siteMeta.name],
     "publisher": "Sugar Skull Books LLC",
     "publishedDate": "December 31, 2026",
@@ -596,6 +608,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "North",
     "subtitle": "The Hunt for Alan Martin, Book 1",
     "author": "Susan May Warren",
+    "authorId": "susan-may-warren",
     "narrators": ["Mason Yi", siteMeta.name],
     "publisher": "SDG Publishing",
     "publishedDate": "August 12, 2026",
@@ -624,6 +637,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "What the Heart Carries",
     "subtitle": "One Secret, Two Lives",
     "author": "Susan Appel",
+    "authorId": "susan-appel",
     "narrators": [siteMeta.name],
     "publisher": "Lucid Books",
     "publishedDate": "July 7, 2026",
@@ -652,6 +666,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "Experience the Florida Keys",
     "subtitle": "Island Drives, Coral Reefs & Tropical Sunsets",
     "author": "Brian Armstrong",
+    "authorId": "brian-armstrong",
     "narrators": [siteMeta.name],
     "publisher": "Indie",
     "publishedDate": "May 15, 2026",
@@ -1022,14 +1037,40 @@ export const structuredData: StructuredDataContent = {
   },
 };
 
+export const privacyPage = {
+  heading: "Privacy Policy",
+  sections: [
+    {
+      heading: "Visiting this site",
+      text: "DigitalOcean hosts my site, and Cloudflare helps deliver and protect it. They process information such as your IP address and the files your browser requests. Cloudflare may use cookies to distinguish visitors from automated traffic.",
+    },
+    {
+      heading: "Analytics and cookies",
+      text: "I use Google Analytics 4 to see which pages people visit, how far they scroll, which samples they play, and when they click an Audible or email link. Google Analytics may store cookies in your browser to recognize repeat visits. You can block or delete cookies in your browser settings.",
+    },
+    {
+      heading: "Samples and outside links",
+      text: "You can play samples directly on this site. If you follow a link to Audible, ACX, or LinkedIn, that site’s privacy policy applies.",
+    },
+    {
+      heading: "Email and privacy questions",
+      text: "The email button opens your email app. Analytics records the click without seeing your message. If you send an email, I receive your email address and the details you share so I can respond. You're welcome to contact me with any privacy questions.",
+    },
+  ],
+};
+
+export const notFoundPage = {
+  eyebrow: "404",
+  heading: "Page not found",
+  message: "I couldn’t find that page. You can head home or explore my audiobooks.",
+};
+
 export const footer: FooterContent = {
   brand: "Cari Fukura",
   tagline:
     "I narrate fiction and nonfiction, with a special love for Christian fiction and inspirational stories.",
   navHeading: "Explore",
-  links: [
-    ...navigation.map((item) => ({ label: item.label, href: item.href })),
-  ],
+  links: pages.map(page => ({ label: page.navLabel, href: page.path })),
   contactHeading: "Get in touch",
   contact: {
     email: "hello@carifukura.com",

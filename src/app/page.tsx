@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import { StructuredData } from "@/components/StructuredData";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 import { AuthorTestimonial } from "@/components/ui/AuthorTestimonial";
@@ -10,6 +11,9 @@ import { DemoPortfolioCard } from "@/components/demos/DemoPortfolioCard";
 import { HomeFeaturedBook } from "@/components/audiobooks/HomeFeaturedBook";
 import { Button } from "@/components/ui/Button";
 import { getPageDefinition, siteMeta, navigation, footer, hero, services, homePage, getHomepageFeaturedDemo, getFeaturedAudiobooks } from "@/content/site";
+
+export const metadata = pageMetadata(getPageDefinition("home"));
+
 export default function HomePage() {
  const sample = getHomepageFeaturedDemo();
  const books = getFeaturedAudiobooks();
