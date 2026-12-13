@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 import { getAudiobookExternalHref, interfaceCopy, type AudiobookItem } from "@/content/site";
 
 export function CompactAudiobook({ item }: { item: AudiobookItem }) {
@@ -6,7 +6,7 @@ export function CompactAudiobook({ item }: { item: AudiobookItem }) {
   return (
     <article className="compact-audiobook" data-linked={Boolean(href)} aria-labelledby={`compact-${item.id}`}>
       <div className="compact-book-details">
-        {item.coverImage.src && <Image src={item.coverImage.src} alt={item.coverImage.alt} width={item.coverImage.width} height={item.coverImage.height} sizes="128px" />}
+        {item.coverImage.src && <ResponsiveImage image={item.coverImage} sizes="(max-width: 767px) calc(37vw - 30px), 128px" />}
         <div>
           <div className="compact-book-heading">
           <h3 id={`compact-${item.id}`}>
@@ -20,7 +20,7 @@ export function CompactAudiobook({ item }: { item: AudiobookItem }) {
           </h3>
           {item.subtitle && <p className="book-subtitle">{item.subtitle}</p>}
           <p>{interfaceCopy.writtenBy} {item.author}</p>
-          <p>{interfaceCopy.narratedBy} {item.narrators ?? "Cari Fukura"}</p>
+          <p>{interfaceCopy.narratedBy} {item.narrators.join(" and ")}</p>
           </div>
           {item.tagline && <p className="compact-book-tagline">{item.tagline}</p>}
         </div>

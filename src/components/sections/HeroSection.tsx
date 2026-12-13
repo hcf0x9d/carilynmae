@@ -6,7 +6,7 @@ import type { HeroContent } from "@/content/site";
 export function HeroSection({ content }: { content: HeroContent }) {
   return (
     <section className="home-hero" aria-labelledby="hero-heading">
-      <Image className="hero-photo" src={content.image.src} alt={content.image.alt} width={content.image.width} height={content.image.height} priority sizes="100vw" />
+      <Image className="hero-photo" src={content.image.src} alt={content.image.alt} width={content.image.width} height={content.image.height} loading="eager" fetchPriority="high" sizes="100vw" />
       <div className="hero-overlay" aria-hidden="true" />
       <Container className="hero-layout">
         <div className="hero-copy">

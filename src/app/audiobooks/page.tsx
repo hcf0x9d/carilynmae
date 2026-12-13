@@ -1,3 +1,4 @@
+import { StructuredData } from "@/components/StructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { AuthorTestimonial } from "@/components/ui/AuthorTestimonial";
@@ -25,6 +26,7 @@ export default function AudiobooksPage() {
   const samples = getVoiceWorkDemos();
   return (
     <PageShell brandName={siteMeta.name} navigation={navigation} footer={footer}>
+      <StructuredData page={page} books={featured ? [featured, ...books] : books} />
       <section className="audiobooks-intro" aria-labelledby="audiobooks-heading">
         <Container><div className="audiobooks-intro-copy">
           <p className="eyebrow">{content.hero.eyebrow}</p>
@@ -36,9 +38,10 @@ export default function AudiobooksPage() {
           </div>
         </div></Container>
       </section>
-      {(featured || books.length > 0) && <section id="published-audiobooks" className="audiobooks-published" aria-label={content.publishedLabel}>
+      {(featured || books.length > 0) && <section id="published-audiobooks" className="audiobooks-published" aria-labelledby="published-heading">
+        <h2 id="published-heading" className="sr-only">{content.publishedLabel}</h2>
         <Container>
-          {featured && <HomeFeaturedBook item={featured} />}
+          {featured && <HomeFeaturedBook item={featured} prioritizeCover />}
           {books.length > 0 && <div className="audiobooks-collection">{books.map((book) => <CompactAudiobook key={book.id} item={book} />)}</div>}
         </Container>
       </section>}

@@ -196,7 +196,7 @@ export type AudiobookItem = {
   listenerReview?: { quote: string; attribution: string; rating: number };
   tagline?: string;
   subtitle?: string;
-  narrators?: string;
+  narrators: string[];
   id: string;
   title: string;
   author: string;
@@ -212,6 +212,7 @@ export type AudiobookItem = {
   coverImage: {
     /** Book edition used for this cover artwork. */
     sourceUrl?: string;
+    avifWidths?: number[];
     src: string;
     alt: string;
     width: number;
@@ -491,7 +492,7 @@ export const hero: HeroContent = {
   secondaryCta: { label: "Let's talk", href: "/contact/" },
 
   image: {
-    src: "/images/design/hero.webp",
+    src: "/images/design/hero.avif",
     alt: "Cari Fukura outdoors in warm golden-hour light, welcoming and approachable",
     width: 1509,
     height: 800,
@@ -505,7 +506,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "Where Shall I Flee?",
     "subtitle": "",
     "author": "Anne Clare",
-    "narrators": "Cari Fukura",
+    "narrators": [siteMeta.name],
     "publisher": "Self-Published",
     "publishedDate": "Nov 1, 2021",
     "runtime": "10h 22m",
@@ -514,6 +515,7 @@ export const audiobooks: AudiobookItem[] = [
     "featured": false,
     "coverImage": {
       "src": "/images/audiobooks/where-shall-i-flee-book.jpg",
+      "avifWidths": [144, 256],
       "alt": "Book cover for Where Shall I Flee?",
       "width": 333,
       "height": 500,
@@ -538,7 +540,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "Heir, Apparently",
     "subtitle": "The Crimson Code, Book 1",
     "author": "Kristen Painter",
-    "narrators": "Cari Fukura",
+    "narrators": [siteMeta.name],
     "publisher": "Sugar Skull Books LLC",
     "publishedDate": "November 30, 2026",
     "runtime": "7h 50m",
@@ -547,6 +549,7 @@ export const audiobooks: AudiobookItem[] = [
     "featured": true,
     "coverImage": {
       "src": "/images/audiobooks/heir-apparently-book.jpg",
+      "avifWidths": [144, 256],
       "alt": "Book cover for Heir, Apparently",
       "width": 333,
       "height": 500,
@@ -565,7 +568,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "Bad Heir Day",
     "subtitle": "The Crimson Code, Book 2",
     "author": "Kristen Painter",
-    "narrators": "Cari Fukura",
+    "narrators": [siteMeta.name],
     "publisher": "Sugar Skull Books LLC",
     "publishedDate": "December 31, 2026",
     "runtime": "8h 01m",
@@ -574,6 +577,7 @@ export const audiobooks: AudiobookItem[] = [
     "featured": false,
     "coverImage": {
       "src": "/images/audiobooks/bad-heir-day-book.jpg",
+      "avifWidths": [144, 256],
       "alt": "Book cover for Bad Heir Day",
       "width": 333,
       "height": 500,
@@ -592,7 +596,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "North",
     "subtitle": "The Hunt for Alan Martin, Book 1",
     "author": "Susan May Warren",
-    "narrators": "Mason Yi and Cari Fukura",
+    "narrators": ["Mason Yi", siteMeta.name],
     "publisher": "SDG Publishing",
     "publishedDate": "August 12, 2026",
     "runtime": "5h 55m",
@@ -601,6 +605,7 @@ export const audiobooks: AudiobookItem[] = [
     "featured": false,
     "coverImage": {
       "src": "/images/audiobooks/north-book.jpg",
+      "avifWidths": [144, 256],
       "alt": "Book cover for North",
       "width": 324,
       "height": 500,
@@ -619,7 +624,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "What the Heart Carries",
     "subtitle": "One Secret, Two Lives",
     "author": "Susan Appel",
-    "narrators": "Cari Fukura",
+    "narrators": [siteMeta.name],
     "publisher": "Lucid Books",
     "publishedDate": "July 7, 2026",
     "runtime": "5h 55m",
@@ -628,6 +633,7 @@ export const audiobooks: AudiobookItem[] = [
     "featured": false,
     "coverImage": {
       "src": "/images/audiobooks/what-the-heart-carries-book.jpg",
+      "avifWidths": [144, 256],
       "alt": "Book cover for What the Heart Carries",
       "width": 324,
       "height": 500,
@@ -646,7 +652,7 @@ export const audiobooks: AudiobookItem[] = [
     "title": "Experience the Florida Keys",
     "subtitle": "Island Drives, Coral Reefs & Tropical Sunsets",
     "author": "Brian Armstrong",
-    "narrators": "Cari Fukura",
+    "narrators": [siteMeta.name],
     "publisher": "Indie",
     "publishedDate": "May 15, 2026",
     "runtime": "3h 38m",
@@ -655,6 +661,7 @@ export const audiobooks: AudiobookItem[] = [
     "featured": false,
     "coverImage": {
       "src": "/images/audiobooks/experience-the-florida-keys-book.jpg",
+      "avifWidths": [144, 256],
       "alt": "Book cover for Experience the Florida Keys",
       "width": 322,
       "height": 500,
@@ -838,7 +845,7 @@ export const about: AboutContent = {
     "As a narrator, I get to spend time with characters, figure out how they speak, and find the rhythm of a story as it unfolds. And while I love the recording side of things, what keeps me interested is the story itself.",
   ],
   image: {
-    src: "/images/design/about-portrait.webp",
+    src: "/images/design/about-portrait.avif",
     alt: "Cari Fukura standing outdoors among trees",
     width: 366,
     height: 365,
@@ -1007,12 +1014,11 @@ export const services: ServicesContent = {
 
 export const structuredData: StructuredDataContent = {
   person: {
-    name: "Cari Fukura",
+    name: siteMeta.name,
     jobTitle: "Audiobook Narrator",
-    email: "hello@carifukura.com",
-    url: "https://carifukura.com",
-    image: "/images/cari-voice-artist-headshot.webp",
-    sameAs: ["https://www.linkedin.com/in/cari-fukura"],
+    url: siteMeta.url,
+    image: new URL(about.image.src, siteMeta.url).href,
+    sameAs: contactPage.profiles.map(profile => profile.href),
   },
 };
 
@@ -1120,7 +1126,7 @@ export const homePage = {
    "I'm an audiobook narrator with a love for good stories and the people in them. When I'm narrating, I pay attention to the little things—how characters speak, the rhythm of a conversation, and the moments that need a little room to breathe.",
    "Christian fiction is especially close to my heart, but I also narrate nonfiction and take on other voice-over projects, including e-learning and training.",
   ],
-  image: { src: "/images/design/portrait.webp", alt: "Cari Fukura standing outdoors among trees", width: 1000, height: 800 },
+  image: { src: "/images/design/portrait.webp", avifWidths: [480, 800], alt: "Cari Fukura standing outdoors among trees", width: 1000, height: 800 },
   links: [{ label: "More about me", href: "/about/" }, { label: "Other voice-over services", href: "/contact/" }],
  },
  cta: { eyebrow: "Let's work together", heading: "Bring your story to life.", description: "Have a book in the works? I'd love to hear about it.", button: { label: "Let’s talk", href: "/contact/" } },
@@ -1156,7 +1162,7 @@ export const audiobookPage = {
   },
   faq: {
     eyebrow: "GOOD TO KNOW", heading: "A Few Common Questions",
-    image: { src: "/images/design/faq-portrait.webp", alt: "Cari Fukura outdoors among trees", width: 521, height: 686 },
+    image: { src: "/images/design/faq-portrait.avif", alt: "Cari Fukura outdoors among trees", width: 521, height: 686 },
     items: [
       { id: "authors", question: "Do you work with independent authors?", answer: "Yes. I welcome inquiries from independent authors as well as publishing teams. Send me a little information about your book, and we can talk about whether my voice is a good fit." },
       { id: "services", question: "What's included in your audiobook narration services?", answer: "I can handle the entire audiobook production process, from narration through editing, proofing, and mastering, and deliver finished audio ready for distribution.\n\nIf you're already working with a producer or production team, I'm happy to collaborate with them, too. We can figure out the best approach for your project." },

@@ -1,3 +1,4 @@
+import { StructuredData } from "@/components/StructuredData";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { PageShell } from "@/components/layout/PageShell";
@@ -31,6 +32,7 @@ export default function ContactPage() {
   return (
     <div className="contact-page-shell">
       <PageShell brandName={siteMeta.name} navigation={navigation} footer={footer}>
+        <StructuredData page={page} />
         <section className="contact-page" aria-labelledby="contact-page-heading">
           <Container>
             <div className="contact-copy">

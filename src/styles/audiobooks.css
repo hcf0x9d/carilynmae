@@ -18,6 +18,7 @@
 .compact-book-link:focus-visible { outline: none; }
 .compact-book-link:focus-visible::after { box-shadow: var(--focus-plum); }
 @media (prefers-reduced-motion: reduce) { .compact-audiobook { transition: none; } }
+.audiobooks-samples .audiobooks-section-intro > .eyebrow { color: var(--colors-coral-700); }
 .audiobooks-samples { background: var(--background-soft); padding-block: var(--section-y); scroll-margin-top: var(--spacing-24); }
 .audiobooks-section-intro { text-align: center; }
 .audiobooks-section-intro h2, .audiobooks-faq h2 { color: var(--foreground-plum); }

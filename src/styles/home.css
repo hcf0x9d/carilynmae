@@ -71,6 +71,7 @@
 .book-metadata dd { font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); margin-top: var(--spacing-2); }
 .services-section { background: var(--background-soft); padding-block: var(--section-y); }
 .services-heading { text-align: center; }
+.services-heading > .eyebrow { color: var(--colors-coral-700); }
 .services-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--spacing-32); margin-top: var(--spacing-32); }
 .service-card { padding-inline: var(--spacing-32); }
 .service-icon { display: grid; place-items: center; width: var(--spacing-48); height: var(--spacing-48); border-radius: var(--radius-full); background: var(--button-outline-coral-background-active); margin-bottom: var(--spacing-8); }

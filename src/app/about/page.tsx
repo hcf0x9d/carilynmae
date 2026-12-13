@@ -1,3 +1,4 @@
+import { StructuredData } from "@/components/StructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <PageShell brandName={siteMeta.name} navigation={navigation} footer={footer}>
+      <StructuredData page={page} />
       <section className="about-page-hero" aria-labelledby="about-page-heading">
         <Container className="about-page-grid">
           <Image className="about-page-portrait" src={about.image.src} alt={about.image.alt}
