@@ -660,35 +660,7 @@ export const audiobooks: AudiobookItem[] = [
       }
     ]
   },
-  {
-    "id": "experience-the-florida-keys",
-    "tagline": "Clear, engaging nonfiction narration with an inviting conversational style.",
-    "title": "Experience the Florida Keys",
-    "subtitle": "Island Drives, Coral Reefs & Tropical Sunsets",
-    "author": "Brian Armstrong",
-    "authorId": "brian-armstrong",
-    "narrators": [siteMeta.name],
-    "publisher": "Indie",
-    "publishedDate": "May 15, 2026",
-    "runtime": "3h 38m",
-    "description": "Nonfiction narration calls for clarity, natural pacing, and an engaging delivery that makes information easy to absorb. In this travel guide, I bring an approachable, conversational quality to practical information and destination details, helping listeners stay engaged while exploring the history, landscapes, and experiences of the Florida Keys.",
-    "status": "published",
-    "featured": false,
-    "coverImage": {
-      "src": "/images/audiobooks/experience-the-florida-keys-book.jpg",
-      "avifWidths": [144, 256],
-      "alt": "Book cover for Experience the Florida Keys",
-      "width": 322,
-      "height": 500,
-      "sourceUrl": "https://www.amazon.com/dp/B0GTX8JHCR"
-    },
-    "links": [
-      {
-        "label": "Listen to the audiobook",
-        "href": "https://www.audible.com/pd/B0H1S8GHV5"
-      }
-    ]
-  }
+
 ];
 
 const demoThumb = {
@@ -758,26 +730,7 @@ export const demoSamples: SampleItem[] = [
       "Character-driven stories",
     ],
   },
-  {
-    id: "nonfiction-informative",
-    displayTitle: "Informative Nonfiction",
-    playerLabel: "Travel & Culture Sample",
-    audioSrc: "/audio/nonfiction-informative.mp3",
-    description:
-      "I use a clear, conversational delivery to make this nonfiction excerpt easy to follow.",
-    demoCategory: "nonfiction",
-    thumbnail: demoThumb,
-    highlights: [
-      "Clear information delivery",
-      "Conversational pacing",
-      "Accessible tone",
-    ],
-    bestFor: [
-      "Travel & culture",
-      "Educational nonfiction",
-      "Lifestyle and reference content",
-    ],
-  },
+
 ];
 
 /** Empty until real testimonials are ready — sections stay hidden. */
@@ -809,7 +762,7 @@ export const voiceWorkPage: VoiceWorkPageContent = {
   demos: {
     heading: "Curated Narration Demos",
     description:
-      "Listen to my samples of reflective inspirational narration, character dialogue, and clear nonfiction delivery.",
+      "Listen to my memoir, contemporary fiction, and historical fiction samples.",
   },
   behindTheMic: {
     eyebrow: "Behind the Mic",
@@ -1158,7 +1111,7 @@ export const homePage = {
   featuredSampleId: "christian-devotional",
   // Replaces the lorem ipsum heading; editorial wording remains reviewable here.
   eyebrow: "Hear my work", heading: "Narration samples",
-  description: "Here are a few samples of my narration, from character dialogue to quieter moments and nonfiction.",
+  description: "Listen to how I bring characters to life in dialogue and slow down for the quieter moments in a memoir.",
   cta: { label: "Additional samples", href: "/audiobooks/#demos" },
  },
  about: {
@@ -1178,7 +1131,7 @@ export const audiobookPage = {
   hero: {
     eyebrow: "AUDIOBOOK NARRATION", heading: "Let's talk audiobooks.",
     paragraphs: [
-      "I narrate fiction and nonfiction, from Christian fiction and fantasy to devotionals and travel guides. I love the variety, and how each book brings something a little different.",
+      "I narrate fiction and nonfiction, from Christian fiction and fantasy to devotionals and memoirs. I love the variety, and how each book brings something a little different.",
       "If you're an author or publisher with an audiobook in the works, I'd love to hear about it.",
     ],
     primaryCta: { label: "Listen to samples", href: "#demos" },
