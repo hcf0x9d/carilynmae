@@ -1041,7 +1041,7 @@ export const privacyPage = {
   sections: [
     {
       heading: "Visiting this site",
-      text: "DigitalOcean hosts my site, and Cloudflare helps deliver and protect it. They process information such as your IP address and the files your browser requests. Cloudflare may use cookies to distinguish visitors from automated traffic.",
+      text: "Cloudflare hosts and protects my site. It processes information such as your IP address and the files your browser requests. Cloudflare may use cookies to distinguish visitors from automated traffic.",
     },
     {
       heading: "Analytics and cookies",
