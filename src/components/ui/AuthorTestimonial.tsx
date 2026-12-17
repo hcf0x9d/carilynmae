@@ -14,7 +14,7 @@ export function AuthorTestimonial({ content, className }: Props) {
       <figcaption>
         {compact ? content.attribution : <>
           <span className="author-testimonial-name">{content.name}</span>
-          <span>{content.role} <cite>{content.bookTitle}</cite></span>
+          <span>{content.role}{content.bookTitle && <> <cite>{content.bookTitle}</cite></>}</span>
         </>}
       </figcaption>
     </figure>

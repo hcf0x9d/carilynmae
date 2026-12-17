@@ -11,7 +11,7 @@
 
 export type AuthorTestimonialContent = { quote: string } & (
   | { attribution: string }
-  | { name: string; role: string; bookTitle: string }
+  | { name: string; role: string; bookTitle?: string }
 );
 
 export type SEO = {
@@ -201,7 +201,7 @@ export type AudiobookStatus = "published" | "preorder" | "in-production" | "comi
 export type AudiobookItem = {
   /** Historical book milestone, shown only on the full featured card. */
   milestone?: { emphasis: string; text: string; sourceUrl: string; observedOn: string };
-  listenerReview?: { quote: string; attribution: string; rating: number };
+  listenerReview?: Extract<Testimonial, { kind: "listener" }>;
   tagline?: string;
   subtitle?: string;
   narrators: string[];
@@ -475,6 +475,7 @@ export type PersonSchemaContent = {
 
 export type StructuredDataContent = {
   person: PersonSchemaContent;
+  authorUrls: Partial<Record<string, string>>;
 };
 
 /* ------------------------------------------------------------------ */
@@ -507,6 +508,55 @@ export const hero: HeroContent = {
     height: 800,
   },
 };
+
+type Testimonial = {
+  status: "active" | "archived";
+  bookId?: string;
+} & (
+  | ({ kind: "author" | "professional" } & AuthorTestimonialContent)
+  | { kind: "listener"; quote: string; attribution: string; rating: number }
+);
+
+// Add unplaced quotes here as archived. To publish, set active and reference
+// the key with activeTestimonial() in the desired page or book below.
+export const testimonials = {
+  melanieNewton: {
+    kind: "professional",
+    status: "archived",
+    quote: "“I have worked with numerous narrators and audio proofed over 100 books, and Cari Fukura’s passion for bringing the characters to life exactly how I imagined them was fantastic. Quick to respond to any notes or suggestions, I wouldn’t hesitate to work with her on any project!”",
+    name: "Melanie Newton",
+    role: "Virtual Assistant to author Kristen Painter",
+  },
+  susanAppel: {
+    kind: "author",
+    status: "active",
+    bookId: "what-the-heart-carries",
+    quote: "“Her pacing is thoughtful, and her shifts in tone feel effortless and true to the characters. Cari doesn’t just narrate the book — she gives it breath.”",
+    name: "Susan Appel",
+    role: "Author of",
+    bookTitle: "What the Heart Carries",
+  },
+  anneClare: {
+    kind: "author",
+    status: "active",
+    quote: "“She took time to understand my novel's characters and then gave them each a unique voice that enhanced their personalities.”",
+    attribution: "Anne Clare, Author",
+  },
+  heirApparentlyListener: {
+    kind: "listener",
+    status: "active",
+    bookId: "heir-apparently",
+    quote: "“The performance is enthralling… The narrator does a great job with voice variations, especially during conversations.”",
+    attribution: "5-star listener review",
+    rating: 5,
+  },
+} satisfies Record<string, Testimonial>;
+
+// Resolve placements lazily so importing shared UI labels does not bundle the backlog.
+function activeTestimonial<K extends keyof typeof testimonials>(key: K): (typeof testimonials)[K] | undefined {
+  const entry = testimonials[key];
+  return entry.status === "active" ? entry : undefined;
+}
 
 export const audiobooks: AudiobookItem[] = [
   {
@@ -541,11 +591,7 @@ export const audiobooks: AudiobookItem[] = [
       "sourceUrl": "https://www.audible.com/charts/best/contemporary-audiobooks/18580623011",
       "observedOn": "2026-12-06"
     },
-    "listenerReview": {
-      "quote": "“The performance is enthralling… The narrator does a great job with voice variations, especially during conversations.”",
-      "attribution": "5-star listener review",
-      "rating": 5
-    },
+    get listenerReview() { return activeTestimonial("heirApparentlyListener"); },
     "tagline": "Distinctive characters, playful wit, and expressive ensemble narration.",
     "title": "Heir, Apparently",
     "subtitle": "The Crimson Code, Book 1",
@@ -732,9 +778,6 @@ export const demoSamples: SampleItem[] = [
   },
 
 ];
-
-/** Empty until real testimonials are ready — sections stay hidden. */
-export const testimonials: TestimonialItem[] = [];
 
 export const testimonialsContent: TestimonialsContent = {
   heading: "What clients say",
@@ -981,6 +1024,9 @@ export const services: ServicesContent = {
 };
 
 export const structuredData: StructuredDataContent = {
+  authorUrls: {
+    "kristen-painter": "https://kristenpainter.com/",
+  },
   person: {
     name: siteMeta.name,
     jobTitle: "Audiobook Narrator",
@@ -1100,13 +1146,8 @@ export const interfaceCopy = {
 };
 export const designAssets = { ctaBackground: "/images/design/cta-background.webp" };
 export const homePage = {
- authorTestimonial: {
-  eyebrow: "KIND WORDS FROM AN AUTHOR",
-  quote: "“Her pacing is thoughtful, and her shifts in tone feel effortless and true to the characters. Cari doesn’t just narrate the book — she gives it breath.”",
-  name: "Susan Appel",
-  role: "Author of",
-  bookTitle: "What the Heart Carries",
- },
+ authorTestimonialEyebrow: "KIND WORDS FROM AN AUTHOR",
+ get authorTestimonial() { return activeTestimonial("susanAppel"); },
  samples: {
   featuredSampleId: "christian-devotional",
   // Replaces the lorem ipsum heading; editorial wording remains reviewable here.
@@ -1147,10 +1188,7 @@ export const audiobookPage = {
       { id: "details", heading: "We'll talk about the details", description: "I'll review the information and we can discuss the project, your timeline, and whether my voice is a good fit." },
       { id: "next-steps", heading: "We'll figure out the next steps", description: "If we decide to work together, we'll confirm the scope, schedule, and production expectations before getting started." },
     ],
-    testimonial: {
-      quote: "“She took time to understand my novel's characters and then gave them each a unique voice that enhanced their personalities.”",
-      attribution: "Anne Clare, Author",
-    },
+    get testimonial() { return activeTestimonial("anneClare"); },
     invitation: "If you're considering me for your audiobook, I'd love to learn a little about it.",
     button: { label: "Ask about availability", href: "/contact/" },
   },

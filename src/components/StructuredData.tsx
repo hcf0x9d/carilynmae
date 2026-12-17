@@ -25,7 +25,12 @@ export function StructuredData({ page, books = [] }: Props) {
     "@id": root + "#audiobook-" + book.id,
     name: book.title,
     alternativeHeadline: book.subtitle,
-    author: { "@type": "Person", "@id": root + "#author-" + book.authorId, name: book.author },
+    author: {
+      "@type": "Person",
+      "@id": root + "#author-" + book.authorId,
+      name: book.author,
+      url: structuredData.authorUrls[book.authorId],
+    },
     readBy: book.narrators.map(name =>
       name === siteMeta.name ? person : { "@type": "Person", name }
     ),
