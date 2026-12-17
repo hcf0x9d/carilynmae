@@ -3,17 +3,13 @@
 import { countEvent } from "./SiteAnalytics";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { analytics } from "@/content/site";
-
-type AnalyticsWindow = Window & {
-  gtag?: (command: "event", name: string, parameters: Record<string, string | number>) => void;
-};
+import { siteMeta } from "@/content/site";
 
 export function ScrollDepthAnalytics() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!analytics.hostnames.includes(window.location.hostname)) return;
+    if (location.origin !== siteMeta.url) return;
     const reached = new Set<number>();
     let frame: number | undefined;
 
@@ -21,7 +17,6 @@ export function ScrollDepthAnalytics() {
       frame = undefined;
       const pageHeight = document.documentElement.scrollHeight;
       const viewportHeight = window.innerHeight;
-      const gtag = (window as AnalyticsWindow).gtag;
       // Require real scrolling; short pages and initial viewport exposure aren't scrolls.
       if (document.visibilityState !== "visible" || window.scrollY <= 0 || pageHeight <= viewportHeight) return;
       const percent = Math.min(100, ((window.scrollY + viewportHeight) / pageHeight) * 100);
@@ -29,7 +24,6 @@ export function ScrollDepthAnalytics() {
         if (percent >= threshold && !reached.has(threshold)) {
           reached.add(threshold);
           countEvent("scroll", String(threshold));
-          gtag?.("event", "scroll_depth", { scroll_percent: threshold, page_path: pathname });
         }
       }
     }

@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { analytics } from "@/content/site";
+import { siteMeta } from "@/content/site";
 
 export function countEvent(event: string, item = "") {
-  if (location.hostname !== analytics.hostnames[0]) return;
+  if (location.origin !== siteMeta.url) return;
   const body = JSON.stringify({ event, item, page: location.pathname });
   void fetch("/events", {
     method: "POST", body, keepalive: true, credentials: "omit",
@@ -16,7 +16,7 @@ export function countEvent(event: string, item = "") {
 export function SiteAnalytics() {
   const pathname = usePathname();
   useEffect(() => {
-    if (!analytics.hostnames.includes(location.hostname)) return;
+    if (location.origin !== siteMeta.url) return;
     countEvent("view");
     const played = new WeakSet<HTMLAudioElement>();
     function play(e: Event) {

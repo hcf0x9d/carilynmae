@@ -1047,8 +1047,8 @@ export const privacyPage = {
       text: "Cloudflare hosts and protects my site. It processes information such as your IP address and the files your browser requests. Cloudflare may use cookies to distinguish visitors from automated traffic.",
     },
     {
-      heading: "Analytics and cookies",
-      text: "I use Cloudflare to count page views, sample plays, scroll depth, and link clicks. My private dashboard stores daily totals without visitor identifiers. I also use Google Analytics 4 to see which pages people visit, how far they scroll, which samples they play, and when they click an Audible or email link. Google Analytics may store cookies in your browser to recognize repeat visits. You can block or delete cookies in your browser settings.",
+      heading: "Site analytics",
+      text: "I use Cloudflare to count page views, sample plays, and clicks on Audible and email links. I also measure how far visitors scroll. My private dashboard stores daily totals without visitor identifiers.",
     },
     {
       heading: "Samples and outside links",
@@ -1210,10 +1210,4 @@ export const audiobookPage = {
     ] satisfies FaqItem[],
   },
   cta: { eyebrow: "LET'S WORK TOGETHER", heading: "Have a manuscript in mind?", description: "I'd love to hear what you're working on.", button: { label: "Let’s talk", href: "/contact/" } },
-};
-
-/** Public GA4 configuration; only the production domains collect analytics. */
-export const analytics = {
-  measurementId: "G-REKCKRSQGG",
-  hostnames: ["carifukura.com", "www.carifukura.com"],
 };
