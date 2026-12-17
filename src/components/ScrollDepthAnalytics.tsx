@@ -1,5 +1,6 @@
 "use client";
 
+import { countEvent } from "./SiteAnalytics";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { analytics } from "@/content/site";
@@ -22,12 +23,13 @@ export function ScrollDepthAnalytics() {
       const viewportHeight = window.innerHeight;
       const gtag = (window as AnalyticsWindow).gtag;
       // Require real scrolling; short pages and initial viewport exposure aren't scrolls.
-      if (!gtag || document.visibilityState !== "visible" || window.scrollY <= 0 || pageHeight <= viewportHeight) return;
+      if (document.visibilityState !== "visible" || window.scrollY <= 0 || pageHeight <= viewportHeight) return;
       const percent = Math.min(100, ((window.scrollY + viewportHeight) / pageHeight) * 100);
       for (const threshold of [25, 50, 75, 90]) {
         if (percent >= threshold && !reached.has(threshold)) {
           reached.add(threshold);
-          gtag("event", "scroll_depth", { scroll_percent: threshold, page_path: pathname });
+          countEvent("scroll", String(threshold));
+          gtag?.("event", "scroll_depth", { scroll_percent: threshold, page_path: pathname });
         }
       }
     }

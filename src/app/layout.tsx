@@ -1,3 +1,4 @@
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import localFont from "next/font/local";
@@ -47,6 +48,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col antialiased">
         {children}
         <GoogleAnalytics />
+        <SiteAnalytics />
       </body>
     </html>
   );

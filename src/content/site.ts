@@ -1048,7 +1048,7 @@ export const privacyPage = {
     },
     {
       heading: "Analytics and cookies",
-      text: "I use Google Analytics 4 to see which pages people visit, how far they scroll, which samples they play, and when they click an Audible or email link. Google Analytics may store cookies in your browser to recognize repeat visits. You can block or delete cookies in your browser settings.",
+      text: "I use Cloudflare to count page views, sample plays, scroll depth, and link clicks. My private dashboard stores daily totals without visitor identifiers. I also use Google Analytics 4 to see which pages people visit, how far they scroll, which samples they play, and when they click an Audible or email link. Google Analytics may store cookies in your browser to recognize repeat visits. You can block or delete cookies in your browser settings.",
     },
     {
       heading: "Samples and outside links",

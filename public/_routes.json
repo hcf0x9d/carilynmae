@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/audio/*"],
+  "include": ["/audio/*", "/events", "/analytics", "/analytics/"],
   "exclude": []
 }
