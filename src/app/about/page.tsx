@@ -20,7 +20,7 @@ export default function AboutPage() {
         <Container className="about-page-grid">
           <Image className="about-page-portrait" src={about.image.src} alt={about.image.alt}
             width={about.image.width} height={about.image.height}
-            sizes="(max-width: 767px) 90vw, 366px" priority />
+            sizes="(max-width: 767px) 90vw, 366px" loading="eager" fetchPriority="high" />
           <div>
             <p className="eyebrow">{about.eyebrow}</p>
             <h1 id="about-page-heading" className="about-page-title">{about.heading}</h1>

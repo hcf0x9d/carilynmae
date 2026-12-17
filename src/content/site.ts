@@ -1025,7 +1025,10 @@ export const services: ServicesContent = {
 
 export const structuredData: StructuredDataContent = {
   authorUrls: {
+    "anne-clare": "https://thenaptimeauthor.wordpress.com/",
     "kristen-painter": "https://kristenpainter.com/",
+    "susan-appel": "https://susanappelauthor.com/",
+    "susan-may-warren": "https://www.susanmaywarren.com/",
   },
   person: {
     name: siteMeta.name,
