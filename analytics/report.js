@@ -4,7 +4,7 @@ const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt
 const number = n => n.toLocaleString("en-US");
 const date = day => new Date(day).toLocaleDateString("en-US", { month:"short", day:"numeric", timeZone:"UTC" });
 
-export function render(rows, today, days) {
+export function render(rows, today, days, excluded) {
   const offset = n => new Date(Date.parse(today) - n * 86400000).toISOString().slice(0, 10);
   const start = offset(days - 1);
   const current = rows.filter(r => r.day >= start);
@@ -59,5 +59,6 @@ ${current.length ? "" : "<p>No activity recorded for this period yet.</p>"}
 <section><h2>Reading depth</h2><p>Counts of page views that reached each scroll milestone.</p>
 <table><thead><tr><th>Page</th><th>Views</th>${depths.map(d=>`<th>${d}%</th>`).join("")}</tr></thead>
 <tbody>${[...paths].map(([page,name])=>`<tr><th scope="row">${esc(name)}</th><td>${sum(current,"view",r=>r.page===page)}</td>${depths.map(d=>`<td>${sum(current,"scroll",r=>r.page===page && r.item===d)}</td>`).join("")}</tr>`).join("")}</tbody></table></section>
+<p>${excluded ? "This dashboard excludes visits from this browser." : "This dashboard uses a cookie to exclude your visits. Reload to confirm it’s active."}</p>
 <p>Views include repeat visits. Email clicks count opened links, not sent messages. Activity before tracking began is unavailable.</p></main></html>`;
 }

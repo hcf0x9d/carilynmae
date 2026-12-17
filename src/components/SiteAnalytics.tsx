@@ -2,10 +2,12 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { excludesVisits } from "@/lib/analyticsExclusion";
 import { siteMeta } from "@/content/site";
 
 export function countEvent(event: string, item = "") {
-  if (location.origin !== siteMeta.url) return;
+  // Check each event so opening the dashboard also excludes other open tabs.
+  if (location.origin !== siteMeta.url || excludesVisits(document.cookie)) return;
   const body = JSON.stringify({ event, item, page: location.pathname });
   void fetch("/events", {
     method: "POST", body, keepalive: true, credentials: "omit",

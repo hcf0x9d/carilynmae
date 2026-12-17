@@ -1,3 +1,4 @@
+import { exclusionCookie, excludesVisits } from "../src/lib/analyticsExclusion";
 import { authorized } from "../analytics/access";
 import { render } from "../analytics/report";
 
@@ -23,7 +24,10 @@ export async function onRequest({ request, env }) {
     const { results } = await env.ANALYTICS_DB.prepare(
       "SELECT * FROM daily_events WHERE day BETWEEN date(?, ?) AND ? ORDER BY day"
     ).bind(today, "-" + (period * 2 - 1) + " days", today).all();
-    return reply(200, render(results, today, period));
+    const excluded = excludesVisits(request.headers.get("Cookie") || "");
+    const response = reply(200, render(results, today, period, excluded));
+    response.headers.append("Set-Cookie", `${exclusionCookie}; Path=/; Secure; SameSite=Lax; Max-Age=31536000`);
+    return response;
   } catch {
     return reply(503, "Reports temporarily unavailable.");
   }
